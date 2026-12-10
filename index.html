@@ -46,6 +46,7 @@
       padding: 14px 14px 96px;
       position: relative;
     }
+    /* Header */
     .hero-header {
       background: linear-gradient(135deg, var(--fuji-blue) 0%, var(--fuji-dark) 100%);
       color: var(--snow-white);
@@ -121,9 +122,1367 @@
       margin-top: 6px;
       width: 100%;
     }
+
+    /* Day Pills */
     .day-scroller {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding: 4px 2px 10px;
-      scrollbar-width: none
+      scrollbar-width: none;
+    }
+    .day-scroller::-webkit-scrollbar { display: none; }
+    .day-pill {
+      flex: 0 0 auto;
+      background: var(--snow-white);
+      border: 1.5px solid #dce4eb;
+      border-radius: 16px;
+      padding: 7px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .day-pill.active {
+      background: var(--fuji-blue);
+      color: #fff;
+      border-color: var(--fuji-blue);
+      box-shadow: 0 4px 10px rgba(59, 102, 140, 0.25);
+    }
+    .day-pill .d-num { font-weight: 700; font-size: 0.82rem; display: block; }
+    .day-pill .d-date { font-size: 0.7rem; opacity: 0.85; }
+
+    /* Cards */
+    .card {
+      background: var(--snow-white);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(59, 102, 140, 0.08);
+      border: 1px solid rgba(59, 102, 140, 0.08);
+    }
+    .hotel-banner {
+      background: linear-gradient(90deg, #eef5fb 0%, #f9f6f0 100%);
+      border: 1px dashed var(--fuji-blue);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .hotel-banner-text { font-size: 0.8rem; line-height: 1.4; }
+
+    /* Activity Item */
+    .act-card {
+      background: var(--snow-white);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 11px;
+      box-shadow: 0 3px 12px rgba(36, 50, 61, 0.06);
+      border-left: 5px solid var(--fuji-blue);
+      transition: opacity 0.2s;
+    }
+    .act-card.done {
+      opacity: 0.72;
+      background: #f8fafb;
+    }
+    .act-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .cat-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #fff;
+    }
+    .cat-食物 { background: #E06D53; }
+    .cat-活動 { background: #3B668C; }
+    .cat-購物 { background: #D99B26; }
+    .cat-景點 { background: #3A8E6B; }
+    .cat-酒店 { background: #7A639C; }
+    .cat-交通 { background: #5B7083; }
+
+    .act-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .act-card.done .act-title span.title-txt {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .act-desc {
+      font-size: 0.84rem;
+      color: #465663;
+      line-height: 1.5;
+      margin: 4px 0 8px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .mini-tag {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .t-eat { background: #fdece8; color: #c44d34; }
+    .t-buy { background: #fbf3df; color: #a67111; }
+    .t-photo { background: #e8f1f8; color: #2d5578; }
+    .t-transit { background: #f0f2f5; color: #4c5d6b; }
+
+    .photo-tip {
+      background: #f7f9fb;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.77rem;
+      color: #3c5266;
+      margin-bottom: 9px;
+    }
+    .act-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #eef2f5;
+    }
+
+    /* Grid Paper Style for Guide */
+    .grid-paper {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, rgba(59, 102, 140, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 102, 140, 0.07) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: rgba(244, 241, 236, 0.85);
+      border-radius: 13px;
+      margin-bottom: 7px;
+      font-size: 0.86rem;
+    }
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      cursor: pointer;
+    }
+    .check-left.checked span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      color: var(--fuji-blue);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    /* Inputs & Modals */
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 13px;
+      border: 1px solid #d2dce4;
+      font-family: inherit;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+    .form-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 34, 45, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 410px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+    }
+
+    /* Floating Capsule Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 420px;
+      background: rgba(36, 50, 61, 0.94);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 10px 26px rgba(24, 36, 46, 0.32);
+      z-index: 900;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      border-radius: 999px;
+      padding: 9px 4px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn.active {
+      background: #fff;
+      color: var(--fuji-blue);
+    }
+
+    .tab-pane { display: none; animation: fadeIn 0.18s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .stat-box {
+      background: var(--warm-gray);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+    .stat-label { font-size: 0.74rem; color: var(--muted); }
+    .stat-val { font-size: 1.05rem; font-weight: 700; color: var(--fuji-blue); margin-top: 2px; }
+    .settle-banner {
+      background: #eef7f2;
+      border: 1px solid #b8dfca;
+      color: #266349;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .map-node { cursor: pointer; transition: transform 0.15s; }
+    .map-node:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- HEADER -->
+    <header class="hero-header">
+      <div class="hero-top">
+        <div>
+          <h1>🇯🇵雪季自駕遊🚗</h1>
+          <div class="hero-meta">
+            📅 2026/12/14 - 2026/12/21（8日7夜）<br />
+            👥 Choco ＆ 表哥 (2人)
+          </div>
+        </div>
+        <div class="progress-pill" id="headerProgress">
+          打卡進度<br /><strong>0 / 0</strong>
+        </div>
+      </div>
+      <div class="route-capsule">
+        ✈️ HKG ➔ 東京 ➔ 🚄 仙台取車 ➔ ❄️ 山形藏王・山寺 ➔ 🐱 田代島 ➔ 🚌 東京池袋 ➔ ✈️ HKG
+      </div>
+      <div class="sync-controls">
+        <button class="btn btn-white" onclick="pullFromCloud()">☁️ 載入最新雲端</button>
+        <button class="btn btn-coral" onclick="pushToCloud()">⬆️ 儲存到雲端</button>
+        <button class="btn btn-soft btn-sm" onclick="resetDefaultData()" style="margin-left:auto;">重設預設</button>
+      </div>
+      <div class="sync-status" id="syncStatus">正在初始化同步狀態...</div>
+    </header>
+
+    <!-- TAB 1: 行程 -->
+    <section id="tab-itinerary" class="tab-pane active">
+      <div class="day-scroller" id="dayPills"></div>
+      <div id="daySummaryCard" class="card"></div>
+      <div id="activityList"></div>
+      <button class="btn btn-blue" style="width:100%; justify-content:center; padding:12px; margin-bottom:12px;" onclick="openActivityModal()">
+        ＋ 新增 Day <span id="addDayNum">1</span> 行程景點
+      </button>
+      <div id="dayWearCard" class="card" style="background:#f7fafc;"></div>
+    </section>
+
+    <!-- TAB 2: 指南 -->
+    <section id="tab-guide" class="tab-pane">
+      <div class="card grid-paper">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong>🧳 行李 ＆ 購物清單（雙人同步）</strong>
+          <span style="font-size:0.75rem; color:var(--muted);">改動會隨雲端同步</span>
+        </div>
+        <div class="form-row">
+          <select id="checkCat" style="max-width:125px;">
+            <option value="托運行李">托運行李</option>
+            <option value="手提隨身">手提隨身</option>
+            <option value="日本購物清單">日本購物清單</option>
+          </select>
+          <input id="checkInput" type="text" placeholder="新增物品（例如：暖包、mont-bell風褸）" />
+          <button class="btn btn-blue" onclick="addCheckItem()">＋</button>
+        </div>
+        <div id="checklistContainer"></div>
+      </div>
+
+      <div class="card grid-paper">
+        <strong>📋 雪季自駕與旅遊規範提醒</strong>
+        <ul style="padding-left:18px; font-size:0.83rem; line-height:1.65; color:#3c4d5b; margin:8px 0 0;">
+          <li><strong>雪地駕駛鐵則</strong>：保持平日 2 倍以上車距，切忌急煞或急轉彎；確認租車已配雪胎（Studless Tire）。</li>
+          <li><strong>還車滿油規定</strong>：17/12 20:30 前回 Nissan 仙台站東口還車，務必於附近油站加滿 Regular（レギュラー）並保留收據。</li>
+          <li><strong>行李與暖包限制</strong>：行動電源（尿袋）必須手提上機；一次用拋棄式暖包可托運或隨身，充電式暖手寶需隨身。</li>
+          <li><strong>當地禮儀</strong>：進入室內或神社脫帽；雪地行走留意屋簷落雪與結冰路面（企鵝步小步走）。</li>
+        </ul>
+      </div>
+
+      <div class="card grid-paper">
+        <strong>🚨 緊急救援與求助熱線</strong>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+          <a href="tel:110" class="btn btn-coral" style="justify-content:center; text-decoration:none;">🚓 警察局 110</a>
+          <a href="tel:119" class="btn btn-coral" style="justify-content:center; text-decoration:none;">🚑 消防/救護 119</a>
+        </div>
+        <div style="font-size:0.81rem; line-height:1.6; margin-top:10px; color:#3c4d5b;">
+          • <strong>訪日外國人觀光熱線 (JNTO 24H)</strong>：<a href="tel:05038162787">050-3816-2787</a><br />
+          • <strong>Nissan Rent-A-Car 仙台站東口店</strong>：<a href="tel:0222954123">022-295-4123</a>（宮城縣仙台市宮城野區榴岡2-5-10）<br />
+          • <strong>外交部全球領事保護熱線</strong>：<a href="tel:+861012308">+86-10-12308</a>
+        </div>
+      </div>
+
+      <div class="card grid-paper">
+        <strong>🎫 資料總匯票券夾（點擊檢視憑證）</strong>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
+          <button class="btn btn-soft" style="justify-content:center; padding:11px;" onclick="openVoucher('flight')">✈️ 往返航班資料</button>
+          <button class="btn btn-soft" style="justify-content:center; padding:11px;" onclick="openVoucher('car')">🚗 仙台租車憑證</button>
+          <button class="btn btn-soft" style="justify-content:center; padding:11px;" onclick="openVoucher('hotel')">🏨 7晚住宿訂單</button>
+          <button class="btn btn-soft" style="justify-content:center; padding:11px;" onclick="openVoucher('bus')">🚌 仙台➔東京夜巴</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 天氣與路線地圖 -->
+    <section id="tab-weather" class="tab-pane">
+      <div class="card">
+        <strong>🗺️ 東北・關東雪季互動路線圖</strong>
+        <div style="font-size:0.76rem; color:var(--muted); margin:4px 0 8px;">點擊城市圓點查看 12 月中旬氣溫、降雪機率與積雪預估</div>
+        <svg viewBox="0 0 360 230" style="width:100%; background:#eef5fb; border-radius:16px;">
+          <!-- Coastline hint -->
+          <path d="M235,10 Q255,75 230,130 T190,220" fill="none" stroke="#c8dceb" stroke-width="18" stroke-linecap="round"/>
+          <!-- Outbound solid lines -->
+          <line x1="165" y1="190" x2="215" y2="105" stroke="#3B668C" stroke-width="3.5" />
+          <line x1="215" y1="105" x2="155" y2="95" stroke="#3B668C" stroke-width="3.5" />
+          <line x1="155" y1="95" x2="175" y2="75" stroke="#3B668C" stroke-width="3" />
+          <line x1="215" y1="105" x2="245" y2="85" stroke="#3B668C" stroke-width="3" />
+          <!-- Return dashed line -->
+          <line x1="215" y1="105" x2="155" y2="185" stroke="#E06D53" stroke-width="2.5" stroke-dasharray="6,5" />
+
+          <!-- Nodes -->
+          <g class="map-node" onclick="selectCity('tokyo')">
+            <circle cx="160" cy="188" r="10" fill="#E06D53" stroke="#fff" stroke-width="2.5"/>
+            <text x="115" y="210" font-size="11" font-weight="700" fill="#24323D">東京・池袋/成田</text>
+          </g>
+          <g class="map-node" onclick="selectCity('sendai')">
+            <circle cx="215" cy="105" r="10" fill="#3B668C" stroke="#fff" stroke-width="2.5"/>
+            <text x="228" y="110" font-size="11" font-weight="700" fill="#24323D">仙台</text>
+          </g>
+          <g class="map-node" onclick="selectCity('yamagata')">
+            <circle cx="155" cy="95" r="10" fill="#3B668C" stroke="#fff" stroke-width="2.5"/>
+            <text x="95" y="99" font-size="11" font-weight="700" fill="#24323D">山形市</text>
+          </g>
+          <g class="map-node" onclick="selectCity('zao')">
+            <circle cx="175" cy="72" r="9" fill="#3A8E6B" stroke="#fff" stroke-width="2.5"/>
+            <text x="145" y="57" font-size="11" font-weight="700" fill="#24323D">藏王樹冰</text>
+          </g>
+          <g class="map-node" onclick="selectCity('tashiro')">
+            <circle cx="245" cy="85" r="9" fill="#D99B26" stroke="#fff" stroke-width="2.5"/>
+            <text x="256" y="88" font-size="11" font-weight="700" fill="#24323D">田代島</text>
+          </g>
+        </svg>
+        <div id="cityWeatherDetail" style="margin-top:10px; background:var(--warm-gray); border-radius:16px; padding:12px;"></div>
+      </div>
+
+      <div class="card">
+        <strong>📅 8 日每日天氣與穿搭總覽</strong>
+        <div id="dailyWeatherList" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 記帳 -->
+    <section id="tab-expense" class="tab-pane">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>💱 雙人分帳結算中心</strong>
+          <div style="display:flex; align-items:center; gap:4px; font-size:0.78rem;">
+            100 JPY =
+            <input id="rateInput" type="number" step="0.01" style="width:66px; padding:4px 6px;" onchange="updateRate(this.value)" />
+            HKD
+          </div>
+        </div>
+        <div class="summary-grid" id="expenseSummary"></div>
+        <div class="settle-banner" id="settleBanner">尚未有消費紀錄</div>
+      </div>
+
+      <div class="card">
+        <strong>➕ 新增消費紀錄</strong>
+        <div class="form-row" style="margin-top:8px;">
+          <input id="expTitle" type="text" placeholder="項目（如：藏王纜車票、牛舌晚餐）" />
+        </div>
+        <div class="form-row">
+          <input id="expAmount" type="number" placeholder="金額" />
+          <select id="expCurrency" style="max-width:105px;">
+            <option value="JPY">JPY 日圓</option>
+            <option value="HKD">HKD 港幣</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <select id="expPayer">
+            <option value="Choco">Choco 先墊付</option>
+            <option value="表哥">表哥 先墊付</option>
+          </select>
+          <select id="expCat">
+            <option value="食物">🍜 食物</option>
+            <option value="交通">🚗 交通/油費</option>
+            <option value="酒店">🏨 住宿</option>
+            <option value="活動">🎿 門票活動</option>
+            <option value="購物">🛍️ 購物</option>
+          </select>
+          <select id="expDay" style="max-width:95px;"></select>
+        </div>
+        <button class="btn btn-blue" style="width:100%; justify-content:center; padding:10px;" onclick="addExpense()">儲存記帳並同步</button>
+      </div>
+
+      <div class="card">
+        <strong>🧾 消費明細（共 <span id="expCount">0</span> 筆）</strong>
+        <div id="expenseList" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="switchTab('itinerary', this)">🗓️ 行程</button>
+      <button class="nav-btn" onclick="switchTab('guide', this)">🧳 指南</button>
+      <button class="nav-btn" onclick="switchTab('weather', this)">❄️ 天氣</button>
+      <button class="nav-btn" onclick="switchTab('expense', this)">💰 記帳</button>
+    </nav>
+  </div>
+
+  <!-- MODAL: 新增 / 編輯行程景點 -->
+  <div class="modal-backdrop" id="activityModal">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="margin:0 0 12px; font-size:1.05rem;">新增行程景點</h3>
+      <input type="hidden" id="editActId" />
+      <div class="form-row">
+        <select id="actCat" style="max-width:110px;">
+          <option value="景點">景點</option>
+          <option value="食物">食物</option>
+          <option value="活動">活動</option>
+          <option value="購物">購物</option>
+          <option value="酒店">酒店</option>
+          <option value="交通">交通</option>
+        </select>
+        <input id="actTime" type="text" placeholder="時間（如 10:00 - 12:00）" />
+      </div>
+      <div class="form-row">
+        <input id="actName" type="text" placeholder="景點／餐廳名稱 *" />
+      </div>
+      <div class="form-row">
+        <textarea id="actDesc" rows="2" placeholder="亮點描述或備註"></textarea>
+      </div>
+      <div class="form-row">
+        <input id="actTagType" type="text" placeholder="標籤（如 必吃：米澤牛 / 必拍：雪景）" />
+      </div>
+      <div class="form-row">
+        <input id="actPhotoTip" type="text" placeholder="📸 拍照小技巧（選填）" />
+      </div>
+      <div class="form-row">
+        <input id="actTransit" type="text" placeholder="🚗 交通／停車／油站或地鐵資訊" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+        <button class="btn btn-soft" onclick="closeModal('activityModal')">取消</button>
+        <button class="btn btn-blue" onclick="saveActivity()">儲存並同步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 票券憑證 -->
+  <div class="modal-backdrop" id="voucherModal">
+    <div class="modal-box">
+      <h3 id="voucherTitle" style="margin:0 0 10px;">電子憑證</h3>
+      <div id="voucherBody" style="font-size:0.85rem; line-height:1.65; color:#2d3e4c;"></div>
+      <div style="text-align:right; margin-top:14px;">
+        <button class="btn btn-blue" onclick="closeModal('voucherModal')">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 已內建你的 Google Apps Script 雲端同步網址
+    const SYNC_URL = "https://script.google.com/macros/s/AKfycbzBco01ToYna7Yfb1lFir5lhIqCb-deeVBB8yvSp_Vcr439beLCMosIi6wig3mkTNzk/exec";
+    const LOCAL_KEY = "japan_snow_trip_full_sync_v2";
+
+    const DEFAULT_STATE = {
+      updatedAt: 0,
+      hkdRate: 5.15,
+      days: [
+        {
+          day: 1,
+          date: "12/14 (一)",
+          location: "香港 ➔ 東京成田 ➔ 仙台取車 ➔ 山形",
+          weather: "晴時多雲 -1°C ~ 5°C",
+          hotel: "Richmond Hotel Yamagata-ekimae（山形站前里士滿酒店）",
+          wear: "洋蔥式穿法：發熱內衣＋毛衣＋防風羽絨，抵達仙台取車後路面可能有薄霜，穿防滑鞋。",
+          activities: [
+            {
+              id: "d1-1",
+              cat: "交通",
+              time: "01:10 - 07:05",
+              name: "香港飛往東京成田機場（兩班機集合）",
+              desc: "① Choco/表哥航班 GK28 01:10 HKG T1 - 06:20 NRT T3；② UO 02:00 HKG - 07:05 NRT。入境後於成田會合。",
+              tag: "必備：護照＆Visit Japan Web QR",
+              photoTip: "早上機艙日出雲海可於右側靠窗位置拍攝富士山剪影。",
+              transit: "Skyliner 往上野（約41分鐘）➔ 轉乘東北新幹線往仙台（約1.5小時）",
+              done: false
+            },
+            {
+              id: "d1-2",
+              cat: "交通",
+              time: "11:30 - 12:30",
+              name: "Nissan Rent-A-Car 仙台站東口取車",
+              desc: "地址：宮城縣仙台市宮城野區榴岡2-5-10松榮東口第三大廈1樓。檢查雪胎、ETC卡及車身刮痕。",
+              tag: "必查：雪胎胎紋與水撥防凍液",
+              photoTip: "取車前先用手機拍一圈車身四面影片作保障。",
+              transit: "仙台站東口步行約 4 分鐘；設定車載導航 MapCode 往市區",
+              done: false
+            },
+            {
+              id: "d1-3",
+              cat: "購物",
+              time: "13:30 - 15:30",
+              name: "仙台 mont-bell 採購雪季裝備",
+              desc: "補齊雪地防滑冰爪、防水手套、冷帽及保暖中層衣物。",
+              tag: "必買：日本限定色羽絨＆防滑冰爪",
+              photoTip: "店外招牌與冬日街景合照打卡出發儀式感。",
+              transit: "自駕約 10 分鐘，周邊有收費停車場；之後開往山形市（約 1 小時 15 分）",
+              done: false
+            },
+            {
+              id: "d1-4",
+              cat: "酒店",
+              time: "17:30",
+              name: "入住 Richmond Hotel Yamagata-ekimae",
+              desc: "連住 3 晚基地（14/12 - 17/12），鄰近山形站，晚餐可步行品嚐山形米澤牛或冷肉蕎麥麵。",
+              tag: "必吃：山形牛燒肉／芋煮鍋",
+              photoTip: "山形站前廣場冬季燈飾適合夜間散步拍攝。",
+              transit: "酒店附設或合作立體停車場（留意車高限制與過夜收費）",
+              done: false
+            }
+          ]
+        },
+        {
+          day: 2,
+          date: "12/15 (二)",
+          location: "山形市 ➔ 藏王溫泉・藏王樹冰",
+          weather: "小雪 -6°C ~ -1°C",
+          hotel: "Richmond Hotel Yamagata-ekimae（續住）",
+          wear: "極寒雪山裝備：厚羽絨、防水雪褲或防風褲、防水高筒雪靴、毛帽、圍巾與防風手套。",
+          activities: [
+            {
+              id: "d2-1",
+              cat: "景點",
+              time: "09:30 - 14:30",
+              name: "藏王雪山散策（藏王樹冰纜車）",
+              desc: "搭乘藏王纜車山麓線＋山頂線直達地藏山頂站，欣賞壯觀初冬霧冰與雪怪樹冰群。",
+              tag: "必拍：地藏山頂站雪怪樹冰＆開運鐘",
+              photoTip: "山頂風雪大且低溫，手機貼暖包防掉電，逆光拍雪粒飛舞最有冬日氛圍。",
+              transit: "山形酒店自駕上山約 40 分鐘（山路積雪慢駛）；纜車站旁設有大型停車場",
+              done: false
+            },
+            {
+              id: "d2-2",
+              cat: "食物",
+              time: "15:00 - 17:00",
+              name: "藏王溫泉街散策 ＆ 溫泉饅頭",
+              desc: "下山後逛藏王溫泉老街，浸日歸硫磺溫泉暖身，品嚐熱騰騰溫泉饅頭與成吉思汗烤羊肉。",
+              tag: "必吃：稻花餅＆藏王成吉思汗烤肉",
+              photoTip: "溫泉街白煙裊裊配木造旅館非常有大正浪漫感。",
+              transit: "纜車站駕車 5 分鐘至溫泉街；回程返回山形酒店約 40 分鐘（沿途留意油量）",
+              done: false
+            }
+          ]
+        },
+        {
+          day: 3,
+          date: "12/16 (三)",
+          location: "山形市 ➔ 立石寺（山寺）➔ 仙台光之樂章",
+          weather: "多雲偶雪 -3°C ~ 3°C",
+          hotel: "Richmond Hotel Yamagata-ekimae（續住）",
+          wear: "山寺需攀登逾千級石階，建議穿輕便透氣保暖層＋高抓地力防滑鞋，加配簡易冰爪更安全。",
+          activities: [
+            {
+              id: "d3-1",
+              cat: "景點",
+              time: "09:30 - 12:30",
+              name: "寶珠山立石寺（山寺）",
+              desc: "攀登 1,015 級石階登上五大堂，俯瞰被白雪覆蓋的峽谷與山村水墨畫景色。",
+              tag: "必拍：五大堂懸崖展望台雪景",
+              photoTip: "五大堂木欄杆框景拍攝遠處雪山與鐵道火車經過。",
+              transit: "山形站前駕車約 25 分鐘；山寺站周邊有民間收費停車場（約 300-500 日圓）",
+              done: false
+            },
+            {
+              id: "d3-2",
+              cat: "活動",
+              time: "17:00 - 20:00",
+              name: "仙台光之樂章（SENDAI光のページェント）",
+              desc: "定禪寺通數十萬顆暖金色 LED 燈飾點亮櫸樹林蔭大道，充滿濃厚聖誕浪漫氣氛。",
+              tag: "必拍：定禪寺通金色燈海隧道",
+              photoTip: "開啟手機人像模式或夜景模式，將燈光拍出夢幻散景光斑。",
+              transit: "由山寺走山形自動車道往仙台約 1 小時；市中心泊勾當台公園附近停車場，結束後駕車返回山形",
+              done: false
+            }
+          ]
+        },
+        {
+          day: 4,
+          date: "12/17 (四)",
+          location: "山形退房 ➔ 石卷・田代島（貓島）➔ 仙台還車 ➔ 夜行巴士",
+          weather: "晴冷 -1°C ~ 6°C",
+          hotel: "夜行巴士（仙台 ➔ 東京，車上過夜）",
+          wear: "海島海風較大，需防風外套；晚上搭夜行巴士建議帶頸枕、眼罩、口罩與輕便拖鞋。",
+          activities: [
+            {
+              id: "d4-1",
+              cat: "景點",
+              time: "09:00 - 15:30",
+              name: "田代島（貓島）療癒一日遊",
+              desc: "山形酒店退房後駕車前往宮城縣石卷港搭渡輪登島，探訪比島民更多的可愛貓咪與貓神社。",
+              tag: "必拍：仁斗田港貓咪群＆貓神社",
+              photoTip: "蹲低至與貓咪眼睛同高平視拍攝，切勿開閃光燈及遵守島上餵食規定。",
+              transit: "山形駕車至石卷碼頭約 1 小時 50 分（泊碼頭免費/收費停車場）；留意冬季渡輪回程班次時間",
+              done: false
+            },
+            {
+              id: "d4-2",
+              cat: "交通",
+              time: "20:00（務必 20:30 前）",
+              name: "Nissan 仙台站東口同店舖還車",
+              desc: "地址：宮城縣仙台市宮城野區榴岡2-5-10。預留時間於附近油站加滿油並檢查車內隨身物品。",
+              tag: "必做：加滿油保留收據＆20:30前交車",
+              photoTip: "還車前拍下油錶滿格與里程錶作紀錄。",
+              transit: "石卷返回仙台市區約 1 小時 10 分；仙台站東口周邊有多個 24 小時油站",
+              done: false
+            },
+            {
+              id: "d4-3",
+              cat: "交通",
+              time: "23:00 ➔ 次日清晨",
+              name: "搭乘夜行巴士前往東京",
+              desc: "於仙台站指定巴士乘車處集合上車，直達東京市區，省下一晚住宿並一早展開東京行程。",
+              tag: "必備：車票QR Code＆保濕口罩",
+              photoTip: "上車前於仙台站買好支裝水與早餐麵包。",
+              transit: "步行前往仙台站西口/東口高速巴士站",
+              done: false
+            }
+          ]
+        },
+        {
+          day: 5,
+          date: "12/18 (五)",
+          location: "東京池袋（轉用公共交通工具，不自駕）",
+          weather: "晴朗 3°C ~ 11°C",
+          hotel: "House Ikebukuro（東京都豊島区池袋2-20-1, 171-0014）",
+          wear: "東京市區乾冷有陽光，室內暖氣強，建議內穿薄長袖或針織衫＋易穿脫大衣。",
+          activities: [
+            {
+              id: "d5-1",
+              cat: "酒店",
+              time: "08:30",
+              name: "抵達東京 ➔ House Ikebukuro 寄存行李",
+              desc: "地址：東京都豊島区池袋2-20-1, 171-0014。放下大件行李後即可輕鬆逛池袋或搭山手線出遊。",
+              tag: "提示：今日起全線改搭 JR / 地鐵",
+              photoTip: "拍下民宿門口與周邊巷口路標方便夜晚回程辨認。",
+              transit: "公共交通工具（JR 山手線 / 東京 Metro 池袋站 C6 出口步行約 5-7 分鐘）",
+              done: false
+            }
+          ]
+        },
+        {
+          day: 6,
+          date: "12/19 (六)",
+          location: "東京自由行（表哥晚間返港）",
+          weather: "晴時多雲 4°C ~ 12°C",
+          hotel: "House Ikebukuro（續住）",
+          wear: "市區步行shopping日，穿最舒適好走的波鞋；送機前往成田機場留意傍晚降溫。",
+          activities: [
+            {
+              id: "d6-1",
+              cat: "交通",
+              time: "16:00 - 19:00",
+              name: "表哥前往成田機場返港（19:00 起飛）",
+              desc: "表哥搭乘 19:00 成田機場起飛航班返回香港（23:25 抵港）。建議最遲 16:30 抵達機場辦理登機與退稅。",
+              tag: "必查：護照、免稅品＆2小時前到機場",
+              photoTip: "出發去機場前於池袋站或日暮里拍雙人旅程合照！",
+              transit: "公共交通工具：池袋搭 JR 山手線至日暮里，轉乘京成 Skyliner 直達成田機場（全程約 55 分鐘）",
+              done: false
+            }
+          ]
+        },
+        {
+          day: 7,
+          date: "12/20 (日)",
+          location: "東京自由行日（Choco 獨享慢活探索）",
+          weather: "晴朗 4°C ~ 11°C",
+          hotel: "House Ikebukuro（續住）",
+          wear: "舒適保暖日常穿搭，方便穿梭咖啡店、百貨公司與聖誕市集。",
+          activities: [
+            {
+              id: "d7-1",
+              cat: "購物",
+              time: "10:30",
+              name: "東京自由行（景點鏤空待加入）",
+              desc: "可自由點擊下方「＋ 新增 Day 7 行程景點」加入想去嘅咖啡店、澀谷/新宿購物或六本木聖誕燈飾。",
+              tag: "自由彈性日",
+              photoTip: "東京鐵塔或晴空塔冬季日落黃昏時段光線最柔和。",
+              transit: "公共交通工具（Suica / Pasmo 西瓜卡一拍即搭）",
+              done: false
+            }
+          ]
+        },
+        {
+          day: 8,
+          date: "12/21 (一)",
+          location: "池袋退房 ➔ 成田機場 T3 ➔ 香港",
+          weather: "晴朗 3°C ~ 10°C",
+          hotel: "溫暖的家（香港）",
+          wear: "上機寬鬆舒適穿搭，預留手提空間放機場免稅手信。",
+          activities: [
+            {
+              id: "d8-1",
+              cat: "交通",
+              time: "11:00 - 19:30",
+              name: "House Ikebukuro 退房 ➔ Choco 回港航班 GK27",
+              desc: "退房後可於池袋或上野最後衝刺買手信，16:30 前抵達成田機場 T3，搭乘 GK27 19:30 起飛（23:45 抵港）。",
+              tag: "必買：成田機場 Royce / Tokyo Banana 手信",
+              photoTip: "成田 T3 跑道標誌跑道地貼是經典登機前打卡位。",
+              transit: "公共交通工具：JR 山手線至日暮里轉 Skyliner 至成田機場，再步行或搭免費接駁巴士往 T3",
+              done: false
+            }
+          ]
+        }
+      ],
+      checklist: [
+        { id: "c1", cat: "手提隨身", text: "護照（有效期6個月以上）", qty: 2, checked: false },
+        { id: "c2", cat: "手提隨身", text: "香港駕駛執照＋國際駕駛許可證 (IDP)", qty: 1, checked: false },
+        { id: "c3", cat: "手提隨身", text: "行動電源（尿袋）＋充電線", qty: 2, checked: false },
+        { id: "c4", cat: "手提隨身", text: "日圓現金＋海外簽賬信用卡", qty: 1, checked: false },
+        { id: "c5", cat: "托運行李", text: "防風防水羽絨外套", qty: 2, checked: false },
+        { id: "c6", cat: "托運行李", text: "發熱內衣（Heattech）", qty: 6, checked: false },
+        { id: "c7", cat: "托運行李", text: "防滑防水雪靴＋厚羊毛襪", qty: 2, checked: false },
+        { id: "c8", cat: "托運行李", text: "貼式暖包＋手握暖包", qty: 20, checked: false },
+        { id: "c9", cat: "日本購物清單", text: "mont-bell 防風保暖衣物／冰爪", qty: 1, checked: false },
+        { id: "c10", cat: "日本購物清單", text: "日本藥妝（潤唇膏、保濕面霜、眼藥水）", qty: 1, checked: false }
+      ],
+      expenses: []
+    };
+
+    const CITY_WEATHER = {
+      tokyo: {
+        name: "東京・池袋 / 成田",
+        temp: "3°C ~ 11°C（體感 2°C）",
+        snow: "降雪機率 5%・積雪 0 cm",
+        advice: "乾燥晴朗為主，早晚偏涼，穿大衣配針織衫即可，室內暖氣充足。"
+      },
+      sendai: {
+        name: "宮城縣・仙台市",
+        temp: "-1°C ~ 6°C（體感 -3°C）",
+        snow: "降雪機率 25%・積雪 0~3 cm",
+        advice: "海風帶寒意，夜間看光之樂章需戴冷帽手套，市區道路偶有結霜。"
+      },
+      yamagata: {
+        name: "山形縣・山形市",
+        temp: "-3°C ~ 3°C（體感 -6°C）",
+        snow: "降雪機率 55%・積雪 10~25 cm",
+        advice: "典型雪國氣候，早晚路面易結冰，務必穿防滑鞋並慢速駕駛。"
+      },
+      zao: {
+        name: "山形縣・藏王樹冰山頂",
+        temp: "-10°C ~ -5°C（體感 -15°C）",
+        snow: "降雪機率 80%・積雪 80~150 cm",
+        advice: "風雪極強！必須全套防水防風雪衣褲、高筒雪靴、防風手套與護耳毛帽。"
+      },
+      tashiro: {
+        name: "宮城縣・石卷 / 田代島",
+        temp: "0°C ~ 6°C（體感 -3°C）",
+        snow: "降雪機率 20%・積雪 0~5 cm",
+        advice: "四面環海風大，防風外套不可少；船上甲板風寒效應明顯。"
+      }
+    };
+
+    let state = loadLocalState();
+    let currentDayIndex = 0;
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.days)) return cloneDefault();
+        return parsed;
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+
+    function saveLocalState(autoPush = false) {
+      state.updatedAt = Date.now();
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+      renderAll();
+      if (autoPush) {
+        pushToCloud();
+      }
+    }
+
+    async function pushToCloud() {
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "⏳ 正在將行程、清單與記帳同步至 Google 試算表...";
+      try {
+        await fetch(SYNC_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(state)
+        });
+        statusEl.textContent = "✅ 已同步至雲端（" + new Date().toLocaleTimeString() + "）";
+      } catch (err) {
+        statusEl.textContent = "❌ 雲端上傳失敗，資料已暫存本機";
+      }
+    }
+
+    async function pullFromCloud() {
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "☁️ 正在從 Google 試算表讀取最新全資料...";
+      try {
+        const res = await fetch(SYNC_URL + "?t=" + Date.now());
+        const data = await res.json();
+        if (data && Array.isArray(data.days) && data.days.length > 0) {
+          state = data;
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+          renderAll();
+          statusEl.textContent = "✅ 已更新最新雲端資料（" + new Date().toLocaleTimeString() + "）";
+        } else {
+          statusEl.textContent = "☁️ 雲端試算表目前為空，正在自動上傳初始行程資料...";
+          await pushToCloud();
+        }
+      } catch (err) {
+        statusEl.textContent = "⚠️ 讀取雲端失敗，請確認 Apps Script 已設為「所有人」存取";
+      }
+    }
+
+    function resetDefaultData() {
+      if (!confirm("確定要重設為初始 8 日行程與預設清單嗎？（現有修改會被覆蓋）")) return;
+      state = cloneDefault();
+      saveLocalState(true);
+    }
+
+    // Navigation
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll(".tab-pane").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((el) => el.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btnEl.classList.add("active");
+    }
+
+    // Render Header Progress
+    function renderProgress() {
+      let total = 0;
+      let done = 0;
+      state.days.forEach((d) => {
+        d.activities.forEach((a) => {
+          total++;
+          if (a.done) done++;
+        });
+      });
+      document.getElementById("headerProgress").innerHTML = `打卡進度<br /><strong>${done} / ${total}</strong>`;
+    }
+
+    // Render Itinerary
+    function renderItinerary() {
+      const pillsEl = document.getElementById("dayPills");
+      pillsEl.innerHTML = state.days
+        .map(
+          (d, idx) => `
+          <div class="day-pill ${idx === currentDayIndex ? "active" : ""}" onclick="selectDay(${idx})">
+            <span class="d-num">DAY ${d.day}</span>
+            <span class="d-date">${d.date}</span>
+          </div>`
+        )
+        .join("");
+
+      const dayObj = state.days[currentDayIndex];
+      document.getElementById("addDayNum").textContent = dayObj.day;
+
+      document.getElementById("daySummaryCard").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:1rem; color:var(--fuji-blue);">DAY ${dayObj.day}・${dayObj.date}</strong>
+          <span style="font-size:0.78rem; background:var(--fuji-light); color:var(--fuji-blue); padding:3px 9px; border-radius:999px; font-weight:700;">❄️ ${dayObj.weather}</span>
+        </div>
+        <div style="font-size:0.84rem; font-weight:700; margin-top:5px;">📍 ${dayObj.location}</div>
+        <div class="hotel-banner">
+          <div class="hotel-banner-text">
+            <strong>🏨 今晚住宿</strong><br />${dayObj.hotel}
+          </div>
+          <button class="btn btn-amber btn-sm" onclick="quickLogHotel()">💰 記房費</button>
+        </div>
+      `;
+
+      const listEl = document.getElementById("activityList");
+      if (!dayObj.activities.length) {
+        listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:0.86rem;">今日暫時未有行程景點，點擊下方按鈕新增吧！</div>`;
+      } else {
+        listEl.innerHTML = dayObj.activities
+          .map(
+            (act) => `
+            <div class="act-card ${act.done ? "done" : ""}">
+              <div class="act-top">
+                <div>
+                  <span class="cat-badge cat-${act.cat}">${act.cat}</span>
+                  <span style="font-size:0.78rem; color:var(--muted); margin-left:6px; font-weight:700;">⏰ ${act.time || "彈性時間"}</span>
+                </div>
+                <button class="btn btn-sm ${act.done ? "btn-blue" : "btn-soft"}" onclick="toggleActivityDone('${act.id}')">
+                  ${act.done ? "✅ 已打卡" : "⬜ 打卡"}
+                </button>
+              </div>
+              <div class="act-title">
+                <span class="title-txt">${act.name}</span>
+              </div>
+              ${act.desc ? `<div class="act-desc">${act.desc}</div>` : ""}
+              <div class="tag-row">
+                ${act.tag ? `<span class="mini-tag t-eat">✨ ${act.tag}</span>` : ""}
+                ${act.transit ? `<span class="mini-tag t-transit">🚗 ${act.transit}</span>` : ""}
+              </div>
+              ${act.photoTip ? `<div class="photo-tip">📸 <strong>拍照小技巧：</strong>${act.photoTip}</div>` : ""}
+              <div class="act-actions">
+                <a class="btn btn-soft btn-sm" style="text-decoration:none;" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(act.name)}">🧭 導航</a>
+                <button class="btn btn-soft btn-sm" onclick="quickLogExpense('${act.name.replace(/'/g, "\\'")}', '${act.cat}')">💰 記支出</button>
+                <button class="btn btn-soft btn-sm" onclick="openActivityModal('${act.id}')">✏️ 編輯</button>
+                <button class="btn btn-soft btn-sm" style="color:var(--coral); margin-left:auto;" onclick="deleteActivity('${act.id}')">刪除</button>
+              </div>
+            </div>`
+          )
+          .join("");
+      }
+
+      document.getElementById("dayWearCard").innerHTML = `
+        <strong>🧥 Day ${dayObj.day} 建議穿著 ＆ 雪況提示</strong>
+        <div style="font-size:0.83rem; line-height:1.55; color:#3d5060; margin-top:6px;">${dayObj.wear}</div>
+      `;
+    }
+
+    function selectDay(idx) {
+      currentDayIndex = idx;
+      renderItinerary();
+    }
+
+    function toggleActivityDone(actId) {
+      const dayObj = state.days[currentDayIndex];
+      const act = dayObj.activities.find((a) => a.id === actId);
+      if (act) {
+        act.done = !act.done;
+        saveLocalState(true);
+      }
+    }
+
+    function deleteActivity(actId) {
+      if (!confirm("確定刪除呢個景點行程？")) return;
+      const dayObj = state.days[currentDayIndex];
+      dayObj.activities = dayObj.activities.filter((a) => a.id !== actId);
+      saveLocalState(true);
+    }
+
+    function openActivityModal(actId = null) {
+      const modal = document.getElementById("activityModal");
+      const dayObj = state.days[currentDayIndex];
+      document.getElementById("editActId").value = actId || "";
+      if (actId) {
+        const act = dayObj.activities.find((a) => a.id === actId);
+        document.getElementById("modalTitle").textContent = `編輯 Day ${dayObj.day} 景點`;
+        document.getElementById("actCat").value = act.cat;
+        document.getElementById("actTime").value = act.time || "";
+        document.getElementById("actName").value = act.name || "";
+        document.getElementById("actDesc").value = act.desc || "";
+        document.getElementById("actTagType").value = act.tag || "";
+        document.getElementById("actPhotoTip").value = act.photoTip || "";
+        document.getElementById("actTransit").value = act.transit || "";
+      } else {
+        document.getElementById("modalTitle").textContent = `新增 Day ${dayObj.day} 景點`;
+        document.getElementById("actCat").value = "景點";
+        document.getElementById("actTime").value = "";
+        document.getElementById("actName").value = "";
+        document.getElementById("actDesc").value = "";
+        document.getElementById("actTagType").value = "";
+        document.getElementById("actPhotoTip").value = "";
+        document.getElementById("actTransit").value = currentDayIndex >= 4 ? "公共交通工具（JR / 地鐵）" : "";
+      }
+      modal.classList.add("open");
+    }
+
+    function saveActivity() {
+      const name = document.getElementById("actName").value.trim();
+      if (!name) {
+        alert("請輸入景點或餐廳名稱！");
+        return;
+      }
+      const editId = document.getElementById("editActId").value;
+      const dayObj = state.days[currentDayIndex];
+      const payload = {
+        id: editId || "act-" + Date.now(),
+        cat: document.getElementById("actCat").value,
+        time: document.getElementById("actTime").value.trim(),
+        name,
+        desc: document.getElementById("actDesc").value.trim(),
+        tag: document.getElementById("actTagType").value.trim(),
+        photoTip: document.getElementById("actPhotoTip").value.trim(),
+        transit: document.getElementById("actTransit").value.trim(),
+        done: false
+      };
+
+      if (editId) {
+        const idx = dayObj.activities.findIndex((a) => a.id === editId);
+        if (idx !== -1) {
+          payload.done = dayObj.activities[idx].done;
+          dayObj.activities[idx] = payload;
+        }
+      } else {
+        dayObj.activities.push(payload);
+      }
+      closeModal("activityModal");
+      saveLocalState(true);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function quickLogHotel() {
+      const dayObj = state.days[currentDayIndex];
+      switchTab("expense", document.querySelectorAll(".nav-btn")[3]);
+      document.getElementById("expTitle").value = dayObj.hotel + " 房費";
+      document.getElementById("expCat").value = "酒店";
+      document.getElementById("expDay").value = "Day " + dayObj.day;
+      document.getElementById("expAmount").focus();
+    }
+
+    function quickLogExpense(name, cat) {
+      const dayObj = state.days[currentDayIndex];
+      switchTab("expense", document.querySelectorAll(".nav-btn")[3]);
+      document.getElementById("expTitle").value = name;
+      const validCats = ["食物", "交通", "酒店", "活動", "購物"];
+      document.getElementById("expCat").value = validCats.includes(cat) ? cat : "活動";
+      document.getElementById("expDay").value = "Day " + dayObj.day;
+      document.getElementById("expAmount").focus();
+    }
+
+    // Render Checklist
+    function renderChecklist() {
+      const container = document.getElementById("checklistContainer");
+      const cats = ["托運行李", "手提隨身", "日本購物清單"];
+      container.innerHTML = cats
+        .map((cat) => {
+          const items = state.checklist.filter((i) => i.cat === cat);
+          return `
+            <div style="margin-top:10px;">
+              <div style="font-size:0.8rem; font-weight:700; color:var(--fuji-blue); margin-bottom:5px;">📌 ${cat}（${items.filter((x) => x.checked).length}/${items.length}）</div>
+              ${items
+                .map(
+                  (item) => `
+                  <div class="check-item">
+                    <div class="check-left ${item.checked ? "checked" : ""}" onclick="toggleCheckItem('${item.id}')">
+                      <span>${item.checked ? "☑️" : "⬜"} ${item.text}</span>
+                    </div>
+                    <div class="qty-box">
+                      <button class="qty-btn" onclick="changeCheckQty('${item.id}', -1)">-</button>
+                      <span style="min-width:18px; text-align:center; font-weight:700;">${item.qty}</span>
+                      <button class="qty-btn" onclick="changeCheckQty('${item.id}', 1)">+</button>
+                      <button class="qty-btn" style="color:var(--coral); margin-left:3px;" onclick="deleteCheckItem('${item.id}')">×</button>
+                    </div>
+                  </div>`
+                )
+                .join("")}
+            </div>`;
+        })
+        .join("");
+    }
+
+    function addCheckItem() {
+      const cat = document.getElementById("checkCat").value;
+      const input = document.getElementById("checkInput");
+      const text = input.value.trim();
+      if (!text) return;
+      state.checklist.push({
+        id: "chk-" + Date.now(),
+        cat,
+        text,
+        qty: 1,
+        checked: false
+      });
+      input.value = "";
+      saveLocalState(true);
+    }
+
+    function toggleCheckItem(id) {
+      const item = state.checklist.find((i) => i.id === id);
+      if (item) {
+        item.checked = !item.checked;
+        saveLocalState(true);
+      }
+    }
+
+    function changeCheckQty(id, delta) {
+      const item = state.checklist.find((i) => i.id === id);
+      if (item) {
+        item.qty = Math.max(1, (item.qty || 1) + delta);
+        saveLocalState(true);
+      }
+    }
+
+    function deleteCheckItem(id) {
+      state.checklist = state.checklist.filter((i) => i.id !== id);
+      saveLocalState(true);
+    }
+
+    // Vouchers
+    function openVoucher(type) {
+      const titles = {
+        flight: "✈️ 往返航班電子憑證摘要",
+        car: "🚗 Nissan Rent-A-Car 租車憑證",
+        hotel: "🏨 7 晚住宿訂單總覽",
+        bus: "🚌 仙台 ➔ 東京夜行巴士"
+      };
+      const bodies = {
+        flight: `
+          <strong>去程（2026/12/14）</strong><br />
+          • 航班 ①：Jetstar GK28｜01:10 HKG T1 ➔ 06:20 NRT T3<br />
+          • 航班 ②：HK Express UO｜02:00 HKG ➔ 07:05 NRT<br /><br />
+          <strong>回程（2026/12/19 表哥）</strong><br />
+          • 19:00 NRT 成田機場起飛 ➔ 23:25 抵達香港<br /><br />
+          <strong>回程（2026/12/21 Choco）</strong><br />
+          • 航班：Jetstar GK27｜19:30 NRT T3 ➔ 23:45 HKG
+        `,
+        car: `
+          <strong>租車公司</strong>：Nissan Rent-A-Car 仙台站東口店<br />
+          <strong>地址</strong>：宮城縣仙台市宮城野區榴岡2-5-10松榮東口第三大廈1樓<br />
+          <strong>取車時間</strong>：2026/12/14 中午（抵達仙台後）<br />
+          <strong>還車時間</strong>：2026/12/17 20:30 前（同店舖還車）<br />
+          <strong>注意事項</strong>：務必確認配備雪胎（Studless）、隨身帶香港車牌＋國際車牌、滿油還車。
+        `,
+        hotel: `
+          <strong>12/14 - 12/17（連住 3 晚）</strong><br />
+          • Richmond Hotel Yamagata-ekimae（山形站前里士滿酒店）<br /><br />
+          <strong>12/17（1 晚車上）</strong><br />
+          • 仙台 ➔ 東京夜行巴士<br /><br />
+          <strong>12/18 - 12/21（連住 3 晚）</strong><br />
+          • House Ikebukuro（東京都豊島区池袋2-20-1, 171-0014）
+        `,
+        bus: `
+          <strong>出發日期</strong>：2026/12/17 晚間（還車後前往乘車）<br />
+          <strong>路線</strong>：仙台站 ➔ 東京市區<br />
+          <strong>提示</strong>：建議提前 20 分鐘抵達乘車處核對班次編號與座位。
+        `
+      };
+      document.getElementById("voucherTitle").textContent = titles[type];
+      document.getElementById("voucherBody").innerHTML = bodies[type];
+      document.getElementById("voucherModal").classList.add("open");
+    }
+
+    // Weather
+    function selectCity(key) {
+      const c = CITY_WEATHER[key];
+      document.getElementById("cityWeatherDetail").innerHTML = `
+        <strong style="color:var(--fuji-blue);">📍 ${c.name}</strong><br />
+        <div style="font-size:0.84rem; margin-top:4px;">🌡️ 氣溫：<strong>${c.temp}</strong></div>
+        <div style="font-size:0.84rem;">❄️ 雪況：${c.snow}</div>
+        <div style="font-size:0.81rem; color:#455766; margin-top:5px;">🧥 穿搭：${c.advice}</div>
+      `;
+    }
+
+    function renderWeatherList() {
+      document.getElementById("dailyWeatherList").innerHTML = state.days
+        .map(
+          (d) => `
+          <div style="padding:8px 0; border-bottom:1px solid #eef2f5; font-size:0.82rem;">
+            <div style="display:flex; justify-content:space-between;">
+              <strong>DAY ${d.day} (${d.date})</strong>
+              <span style="color:var(--fuji-blue); font-weight:700;">${d.weather}</span>
+            </div>
+            <div style="color:var(--muted); margin-top:2px;">${d.location}</div>
+          </div>`
+        )
+        .join("");
+    }
+
+    // Expenses
+    function renderExpenses() {
+      const rate = parseFloat(state.hkdRate) || 5.15;
+      document.getElementById("rateInput").value = rate;
+
+      const daySel = document.getElementById("expDay");
+      if (!daySel.options.length) {
+        daySel.innerHTML = state.days.map((d) => `<option value="Day ${d.day}">Day ${d.day}</option>`).join("");
+      }
+
+      let totalHkd = 0;
+      let chocoPaid = 0;
+      let cousinPaid = 0;
+
+      state.expenses.forEach((e) => {
+        const hkd = e.currency === "HKD" ? e.amount : (e.amount / 100) * rate;
+        totalHkd += hkd;
+        if (e.payer === "Choco") chocoPaid += hkd;
+        else cousinPaid += hkd;
+      });
+
+      const perPerson = totalHkd / 2;
+      document.getElementById("expenseSummary").innerHTML = `
+        <div class="stat-box">
+          <div class="stat-label">雙人總花費（折合 HKD）</div>
+          <div class="stat-val">$${totalHkd.toFixed(1)}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">人均分攤（每人）</div>
+          <div class="stat-val">$${perPerson.toFixed(1)}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Choco 已墊付</div>
+          <div class="stat-val" style="color:var(--coral);">$${chocoPaid.toFixed(1)}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">表哥 已墊付</div>
+          <div class="stat-val" style="color:var(--green);">$${cousinPaid.toFixed(1)}</div>
+        </div>
+      `;
+
+      const diff = chocoPaid - perPerson;
+      const settleEl = document.getElementById("settleBanner");
+      if (Math.abs(diff) < 0.5) {
+        settleEl.textContent = "🎉 目前兩人墊付金額剛好打和，互不相欠！";
+      } else if (diff > 0) {
+        settleEl.textContent = `💸 結算提示：表哥 應給 Choco HKD $${diff.toFixed(1)}`;
+      } else {
+        settleEl.textContent = `💸 結算提示：Choco 應給 表哥 HKD $${Math.abs(diff).toFixed(1)}`;
+      }
+
+      document.getElementById("expCount").textContent = state.expenses.length;
+      const listEl = document.getElementById("expenseList");
+      if (!state.expenses.length) {
+        listEl.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:0.84rem; padding:10px 0;">暫時未有記帳紀錄</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.expenses
+        .map((e) => {
+          const hkd = e.currency === "HKD" ? e.amount : (e.amount / 100) * rate;
+          return `
+            <div class="check-item">
+              <div>
+                <div style="font-weight:700;">[${e.day}] ${e.title} <span style="font-size:0.74rem; color:var(--fuji-blue);">(${e.cat})</span></div>
+                <div style="font-size:0.78rem; color:var(--muted);">
+                  <strong>${e.payer}</strong> 先付：${e.amount.toLocaleString()} ${e.currency}（≈ HKD $${hkd.toFixed(1)}）
+                </div>
+              </div>
+              <button class="btn btn-soft btn-sm" style="color:var(--coral);" onclick="deleteExpense('${e.id}')">刪除</button>
+            </div>`;
+        })
+        .join("");
+    }
+
+    function updateRate(val) {
+      const r = parseFloat(val);
+      if (!isNaN(r) && r > 0) {
+        state.hkdRate = r;
+        saveLocalState(true);
+      }
+    }
+
+    function addExpense() {
+      const title = document.getElementById("expTitle").value.trim();
+      const amount = parseFloat(document.getElementById("expAmount").value);
+      const currency = document.getElementById("expCurrency").value;
+      const payer = document.getElementById("expPayer").value;
+      const cat = document.getElementById("expCat").value;
+      const day = document.getElementById("expDay").value;
+
+      if (!title || isNaN(amount) || amount <= 0) {
+        alert("請輸入消費項目與正確金額！");
+        return;
+      }
+
+      state.expenses.unshift({
+        id: "exp-" + Date.now(),
+        title,
+        amount,
+        currency,
+        payer,
+        cat,
+        day
+      });
+
+      document.getElementById("expTitle").value = "";
+      document.getElementById("expAmount").value = "";
+      saveLocalState(true);
+    }
+
+    function deleteExpense(id) {
+      state.expenses = state.expenses.filter((e) => e.id !== id);
+      saveLocalState(true);
+    }
+
+    function renderAll() {
+      renderProgress();
+      renderItinerary();
+      renderChecklist();
+      renderWeatherList();
+      renderExpenses();
+    }
+
+    // Boot
+    selectCity("zao");
+    renderAll();
+    pullFromCloud();
+  </script>
+</body>
+</html>
