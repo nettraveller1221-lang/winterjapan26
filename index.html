@@ -915,8 +915,9 @@ function doPost(e) {
     // =========================================================================
     const STORAGE_KEY = 'jp_snow_roadtrip_2026_v2';
     const SHEET_CFG_KEY = 'jp_snow_sheet_cfg_v1';
+    const DEFAULT_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbz3j9YMU3nhnSWKjWRLZfqE2NPrOAWXN6zHIsUrbs-cZxh0JCQEOURubFZhzse0DPI/exec';
 
-    let sheetApiUrl = '';
+    let sheetApiUrl = DEFAULT_SHEET_API_URL;
     let currentRoomId = 'choco-cousin-snow-2026';
     let lastKnownRemoteTs = 0;
     let sheetPollTimer = null;
@@ -1636,6 +1637,9 @@ function doPost(e) {
           if (parsed.sheetUrl) sheetApiUrl = parsed.sheetUrl;
           if (parsed.roomId) currentRoomId = parsed.roomId;
           if (parsed.lastTs) lastKnownRemoteTs = parsed.lastTs;
+        }
+        if (!sheetApiUrl && DEFAULT_SHEET_API_URL) {
+          sheetApiUrl = DEFAULT_SHEET_API_URL;
         }
       } catch (e) {
         console.warn('讀取 Google Sheet 設定失敗', e);
