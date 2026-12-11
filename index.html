@@ -160,10 +160,10 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background-color: #F4F1EC;
+      background-color: #FFFFFF;
     }
-    .ticket-divider::before { left: -25px; }
-    .ticket-divider::after { right: -25px; }
+    .ticket-divider::before { left: -26px; }
+    .ticket-divider::after { right: -26px; }
   </style>
 </head>
 <body class="min-h-screen flex justify-center items-start sm:py-6">
@@ -189,10 +189,16 @@
             <span>🇯🇵雪季自駕遊🚗</span>
           </h1>
         </div>
-        <button onclick="openResetModal()" title="重置示範資料" class="btn-press bg-white/15 hover:bg-white/25 text-white/90 text-xs px-3 py-2 rounded-2xl flex items-center gap-1 backdrop-blur-sm">
-          <i class="fa-solid fa-rotate-right text-[11px]"></i>
-          <span class="font-maru font-bold">重置</span>
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button onclick="openSyncModal()" id="header-sync-btn" title="Google Sheet 雙人同步設定" class="btn-press bg-white/15 hover:bg-white/25 text-white text-xs px-2.5 py-2 rounded-2xl flex items-center gap-1.5 backdrop-blur-sm border border-white/15">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-300"></span>
+            <span id="sync-label" class="font-maru font-bold">Sheet同步</span>
+          </button>
+          <button onclick="openResetModal()" title="重置示範資料" class="btn-press bg-white/15 hover:bg-white/25 text-white/90 text-xs px-2.5 py-2 rounded-2xl flex items-center gap-1 backdrop-blur-sm">
+            <i class="fa-solid fa-rotate-right text-[11px]"></i>
+            <span class="font-maru font-bold">重置</span>
+          </button>
+        </div>
       </div>
 
       <!-- 第二列：同行旅伴 & 打卡總進度 -->
@@ -219,7 +225,9 @@
         <i class="fa-solid fa-chevron-right text-[9px] opacity-60 shrink-0"></i>
         <span class="bg-white/20 px-2 py-0.5 rounded-full shrink-0">🚗仙台</span>
         <i class="fa-solid fa-chevron-right text-[9px] opacity-60 shrink-0"></i>
-        <span class="bg-white/20 px-2 py-0.5 rounded-full shrink-0">🏔️山形藏王</span>
+        <span class="bg-white/20 px-2 py-0.5 rounded-full shrink-0">⛩️山寺・出羽三山</span>
+        <i class="fa-solid fa-chevron-right text-[9px] opacity-60 shrink-0"></i>
+        <span class="bg-white/20 px-2 py-0.5 rounded-full shrink-0">🏔️藏王</span>
         <i class="fa-solid fa-chevron-right text-[9px] opacity-60 shrink-0"></i>
         <span class="bg-white/20 px-2 py-0.5 rounded-full shrink-0">🐱田代島</span>
         <i class="fa-solid fa-chevron-right text-[9px] opacity-60 shrink-0"></i>
@@ -260,256 +268,6 @@
         <!-- 每日建議穿著 ＋ 雪況/氣候提示卡片 -->
         <div id="day-outfit-card" class="bg-gradient-to-br from-[#EBF2F7] to-white rounded-[24px] p-4 border border-fuji/20 shadow-jp">
           <!-- JS 動態渲染 -->
-        </div>
-      </section>
-
-      <!-- ========================================== -->
-      <!-- 分頁二：指南（旅遊導覽書的工具盒）           -->
-      <!-- ========================================== -->
-      <section id="tab-guide" class="hidden tab-animate space-y-3.5">
-        <!-- 子工具區膠囊切換 -->
-        <div class="grid grid-cols-4 gap-1.5 bg-white p-1.5 rounded-[22px] shadow-jp border border-warmgray-dark/50">
-          <button onclick="switchGuideSubTab('checklist')" id="guide-sub-btn-checklist" class="guide-sub-btn btn-press py-2 px-1 rounded-2xl text-xs font-maru font-bold flex flex-col items-center gap-0.5 bg-fuji text-white">
-            <span class="text-base">🧳</span>
-            <span>行李購物</span>
-          </button>
-          <button onclick="switchGuideSubTab('rules')" id="guide-sub-btn-rules" class="guide-sub-btn btn-press py-2 px-1 rounded-2xl text-xs font-maru font-bold flex flex-col items-center gap-0.5 text-warmgray-text hover:bg-warmgray">
-            <span class="text-base">📋</span>
-            <span>雪駕規範</span>
-          </button>
-          <button onclick="switchGuideSubTab('emergency')" id="guide-sub-btn-emergency" class="guide-sub-btn btn-press py-2 px-1 rounded-2xl text-xs font-maru font-bold flex flex-col items-center gap-0.5 text-warmgray-text hover:bg-warmgray">
-            <span class="text-base">🚨</span>
-            <span>緊急救援</span>
-          </button>
-          <button onclick="switchGuideSubTab('tickets')" id="guide-sub-btn-tickets" class="guide-sub-btn btn-press py-2 px-1 rounded-2xl text-xs font-maru font-bold flex flex-col items-center gap-0.5 text-warmgray-text hover:bg-warmgray">
-            <span class="text-base">🎫</span>
-            <span>票券夾</span>
-          </button>
-        </div>
-
-        <!-- 2-1. 行李＆購物清單 (方格筆記卡片) -->
-        <div id="guide-panel-checklist" class="space-y-3">
-          <div class="grid-paper-bg rounded-[24px] p-4 shadow-jp border border-fuji/20">
-            <div class="flex items-center justify-between mb-3">
-              <div>
-                <h2 class="font-maru font-black text-base text-fuji flex items-center gap-1.5">
-                  <span>🧳 行李＆日本購物清單</span>
-                </h2>
-                <p class="text-xs text-warmgray-text">支援數量調整與勾選，自動儲存進度</p>
-              </div>
-              <span id="checklist-stat-badge" class="bg-matcha-pale text-matcha font-maru font-bold text-xs px-2.5 py-1 rounded-full">
-                已完成 0/0
-              </span>
-            </div>
-
-            <!-- 新增物品輸入列 -->
-            <form onsubmit="handleAddChecklistItem(event)" class="flex gap-1.5 mb-3">
-              <select id="new-item-category" class="bg-warmgray text-xs font-bold text-ink rounded-xl px-2 py-2.5 border border-warmgray-dark focus:outline-none">
-                <option value="checked">托運</option>
-                <option value="carryon">手提</option>
-                <option value="shopping">購物</option>
-              </select>
-              <input type="text" id="new-item-name" placeholder="新增物品名稱..." required class="flex-1 min-w-0 bg-warmgray/70 text-xs rounded-xl px-3 py-2.5 border border-warmgray-dark focus:outline-none focus:border-fuji" />
-              <button type="submit" class="btn-press bg-fuji text-white font-maru font-bold text-xs px-3.5 py-2.5 rounded-xl shrink-0">
-                ＋加入
-              </button>
-            </form>
-
-            <!-- 三大分類清單容器 -->
-            <div id="checklist-categories-container" class="space-y-4">
-              <!-- JS 動態生成 -->
-            </div>
-          </div>
-        </div>
-
-        <!-- 2-2. 旅遊規範提醒 (方格筆記卡片) -->
-        <div id="guide-panel-rules" class="hidden space-y-3">
-          <div class="grid-paper-bg rounded-[24px] p-4 shadow-jp border border-fuji/20 space-y-3.5">
-            <h2 class="font-maru font-black text-base text-fuji flex items-center gap-1.5">
-              <span>📋 雪季自駕與日本旅遊鐵則</span>
-            </h2>
-
-            <!-- 卡片 A: 雪地自駕鐵則 -->
-            <div class="bg-fuji-pale/75 rounded-2xl p-3.5 border border-fuji/20">
-              <h3 class="font-maru font-bold text-sm text-fuji-dark mb-2 flex items-center gap-1.5">
-                <i class="fa-solid fa-car-burst text-fuji"></i>
-                <span>雪地自駕 5 大安全鐵則</span>
-              </h3>
-              <ul class="text-xs space-y-1.5 text-ink leading-relaxed">
-                <li class="flex items-start gap-2"><span class="text-fuji font-bold">1.</span><span><strong>取車必驗雪胎：</strong>12月東北必須確認配備無釘雪胎（スタッドレスタイヤ）及雪刷。</span></li>
-                <li class="flex items-start gap-2"><span class="text-fuji font-bold">2.</span><span><strong>切忌急踩煞車：</strong>雪地或黑冰（Black Ice）路面請提早收油門，用點煞或引擎煞車減速。</span></li>
-                <li class="flex items-start gap-2"><span class="text-fuji font-bold">3.</span><span><strong>停車立起雨刷：</strong>晚上停放室外（如山形酒店停車場）務必將雨刷豎起，防止結冰黏死。</span></li>
-                <li class="flex items-start gap-2"><span class="text-fuji font-bold">4.</span><span><strong>拉長 3 倍車距：</strong>山路（如藏王、山寺路段）能見度低時開啟霧燈，切勿超車。</span></li>
-                <li class="flex items-start gap-2"><span class="text-fuji font-bold">5.</span><span><strong>行人優先＆一時停止：</strong>見紅色倒三角「止まれ」標誌必須完全停定 3 秒再起步。</span></li>
-              </ul>
-            </div>
-
-            <!-- 卡片 B: 還車加油規定 -->
-            <div class="bg-coral-pale rounded-2xl p-3.5 border border-coral/25">
-              <h3 class="font-maru font-bold text-sm text-coral mb-1.5 flex items-center gap-1.5">
-                <i class="fa-solid fa-gas-pump"></i>
-                <span>12/17 還車加油規定（滿油還車）</span>
-              </h3>
-              <p class="text-xs text-ink leading-relaxed">
-                12/17 <strong>20:30 前</strong>須返回 <strong>Nissan 仙台站東口店</strong>還車。請於還車前 3 公里內加滿 <strong>Regular（レギュラー／紅色油槍）</strong>，並<strong>務必保留加油收據（レシート）</strong>交給店員核對。
-              </p>
-            </div>
-
-            <!-- 卡片 C: 行李與禮儀 -->
-            <div class="bg-amberjp-pale rounded-2xl p-3.5 border border-amberjp/30">
-              <h3 class="font-maru font-bold text-sm text-[#9A6B16] mb-1.5 flex items-center gap-1.5">
-                <i class="fa-solid fa-suitcase-rolling"></i>
-                <span>行李安檢與當地禮儀提醒</span>
-              </h3>
-              <ul class="text-xs space-y-1.5 text-ink leading-relaxed">
-                <li>• <strong>行動電源／鋰電池：</strong>嚴禁托運，必須隨身攜帶上機（GK28 / UO / GK27 嚴格檢查）。</li>
-                <li>• <strong>暖暖包規定：</strong>貼式與手握式暖暖包可托運亦可適量隨身，若過安檢時請主動配合檢查。</li>
-                <li>• <strong>電車＆夜行巴士禮儀：</strong>車廂內手機轉靜音、勿講電話；夜行巴士熄燈後請勿使用發光螢幕或發出聲響。</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2-3. 緊急資訊 (方格筆記卡片 + 一鍵撥號) -->
-        <div id="guide-panel-emergency" class="hidden space-y-3">
-          <div class="grid-paper-bg rounded-[24px] p-4 shadow-jp border border-coral/25 space-y-3">
-            <h2 class="font-maru font-black text-base text-coral flex items-center gap-1.5">
-              <span>🚨 日本緊急救援與聯絡專線</span>
-            </h2>
-            <p class="text-xs text-warmgray-text">點擊按鈕可直接透過手機撥出緊急電話</p>
-
-            <!-- 110 & 119 雙大按鈕 -->
-            <div class="grid grid-cols-2 gap-2.5">
-              <a href="tel:110" class="btn-press bg-coral text-white rounded-2xl p-3.5 shadow-sm flex flex-col items-center justify-center text-center">
-                <span class="text-2xl mb-1">🚓</span>
-                <span class="font-maru font-black text-xl tracking-wider">110</span>
-                <span class="text-xs font-bold opacity-95">日本警察局 (報案/事故)</span>
-              </a>
-              <a href="tel:119" class="btn-press bg-[#D9534F] text-white rounded-2xl p-3.5 shadow-sm flex flex-col items-center justify-center text-center">
-                <span class="text-2xl mb-1">🚑</span>
-                <span class="font-maru font-black text-xl tracking-wider">119</span>
-                <span class="text-xs font-bold opacity-95">消防／救護車 (急病/受傷)</span>
-              </a>
-            </div>
-
-            <!-- 其他救援聯絡卡 -->
-            <div class="space-y-2 pt-1">
-              <div class="bg-warmgray/70 rounded-2xl p-3 flex items-center justify-between gap-2">
-                <div>
-                  <div class="text-xs font-bold text-fuji">🚗 Nissan Rent-A-Car 事故救援</div>
-                  <div class="text-[11px] text-warmgray-text">24小時道路救援 (仙台站東口店: 022-292-2323)</div>
-                </div>
-                <a href="tel:0120-98-2323" class="btn-press bg-fuji text-white text-xs font-maru font-bold px-3 py-2 rounded-xl shrink-0">
-                  <i class="fa-solid fa-phone mr-1"></i>撥打
-                </a>
-              </div>
-
-              <div class="bg-warmgray/70 rounded-2xl p-3 flex items-center justify-between gap-2">
-                <div>
-                  <div class="text-xs font-bold text-ink">🗣️ 日本觀光局外國旅客熱線</div>
-                  <div class="text-[11px] text-warmgray-text">365天 24小時支援中文/粵語翻譯</div>
-                </div>
-                <a href="tel:050-3816-2787" class="btn-press bg-matcha text-white text-xs font-maru font-bold px-3 py-2 rounded-xl shrink-0">
-                  <i class="fa-solid fa-phone mr-1"></i>撥打
-                </a>
-              </div>
-
-              <div class="bg-warmgray/70 rounded-2xl p-3 flex items-center justify-between gap-2">
-                <div>
-                  <div class="text-xs font-bold text-ink">🇭🇰 香港入境處 1868 求助熱線</div>
-                  <div class="text-[11px] text-warmgray-text">境外香港居民24小時緊急求助</div>
-                </div>
-                <a href="tel:+8521868" class="btn-press bg-ink text-white text-xs font-maru font-bold px-3 py-2 rounded-xl shrink-0">
-                  <i class="fa-solid fa-phone mr-1"></i>+852 1868
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2-4. 資料總匯票券夾 -->
-        <div id="guide-panel-tickets" class="hidden space-y-3">
-          <div class="grid-paper-bg rounded-[24px] p-4 shadow-jp border border-fuji/20 space-y-2.5">
-            <h2 class="font-maru font-black text-base text-fuji flex items-center gap-1.5">
-              <span>🎫 旅程電子票券與憑證夾</span>
-            </h2>
-            <p class="text-xs text-warmgray-text mb-2">點擊任一卡片檢視完整預約編號與電子憑證</p>
-
-            <div id="tickets-list-container" class="space-y-2.5">
-              <!-- JS 動態生成 4 大類憑證卡片 -->
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================== -->
-      <!-- 分頁三：天氣總覽 ＋ 互動路線地圖             -->
-      <!-- ========================================== -->
-      <section id="tab-weather" class="hidden tab-animate space-y-3.5">
-        <!-- 互動式 SVG 東北關東行程路線地圖 -->
-        <div class="bg-white rounded-[24px] p-4 shadow-jp border border-warmgray-dark/60">
-          <div class="flex items-center justify-between mb-2">
-            <div>
-              <h2 class="font-maru font-black text-base text-fuji">🗺️ 雪季行程互動路線圖</h2>
-              <p class="text-[11px] text-warmgray-text">點擊地圖圓點或城市膠囊查看雪況與穿搭</p>
-            </div>
-            <div class="flex items-center gap-2 text-[10px] font-bold">
-              <span class="flex items-center gap-1 text-fuji"><span class="w-4 h-0.5 bg-fuji inline-block"></span>去程</span>
-              <span class="flex items-center gap-1 text-coral"><span class="w-4 h-0.5 border-t-2 border-dashed border-coral inline-block"></span>返程</span>
-            </div>
-          </div>
-
-          <!-- 城市快速膠囊列 -->
-          <div id="map-city-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2">
-            <!-- JS 動態生成 -->
-          </div>
-
-          <!-- 互動 SVG 地圖畫布 -->
-          <div class="relative bg-gradient-to-b from-[#E8F1F8] to-[#F7FAFC] rounded-2xl border border-fuji/15 overflow-hidden p-2">
-            <svg id="japan-route-svg" viewBox="0 0 360 270" class="w-full h-auto select-none">
-              <!-- 背景裝飾海浪與雪山輪廓 -->
-              <defs>
-                <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#FFFFFF" />
-                  <stop offset="100%" stop-color="#F2EFE9" />
-                </linearGradient>
-              </defs>
-
-              <!-- 簡約日本本州東北-關東陸地輪廓 -->
-              <path d="M 195 15 L 250 22 L 262 75 L 255 128 L 242 165 L 235 205 L 255 215 L 248 242 L 200 245 L 160 255 L 125 235 L 138 195 L 155 150 L 162 95 L 175 45 Z"
-                    fill="url(#landGrad)" stroke="#CBD8E4" stroke-width="2" stroke-linejoin="round" />
-
-              <!-- 太平洋標籤 -->
-              <text x="282" y="145" fill="#8AA7C0" font-size="10" font-family="Zen Maru Gothic" font-weight="700" opacity="0.75">太平洋</text>
-              <text x="85" y="110" fill="#8AA7C0" font-size="10" font-family="Zen Maru Gothic" font-weight="700" opacity="0.75">日本海</text>
-
-              <!-- 去程路線 (實線): 成田 -> 仙台 -> 山形 -> 藏王 -> 山寺 -> 石卷/田代島 -->
-              <path d="M 236 224 L 222 108 L 182 114 L 186 130 L 189 99 L 245 92"
-                    fill="none" stroke="#3B668C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-
-              <!-- 返程路線 (虛線): 田代島 -> 仙台還車 -> 東京池袋 -> 成田 -->
-              <path d="M 245 92 L 222 108 L 205 220 L 236 224"
-                    fill="none" stroke="#E86F5C" stroke-width="2.6" stroke-dasharray="5,5" stroke-linecap="round" stroke-linejoin="round" />
-
-              <!-- 動態地圖節點群組由 JS 渲染以支援點擊高亮 -->
-              <g id="svg-city-nodes"></g>
-            </svg>
-          </div>
-
-          <!-- 選中城市即時氣象詳細面板 -->
-          <div id="selected-city-weather-detail" class="mt-3 bg-fuji-pale/70 rounded-2xl p-3.5 border border-fuji/20">
-            <!-- JS 動態渲染 -->
-          </div>
-        </div>
-
-        <!-- 8 天每日天氣與洋蔥穿搭總覽 -->
-        <div class="bg-white rounded-[24px] p-4 shadow-jp border border-warmgray-dark/60 space-y-2.5">
-          <h3 class="font-maru font-black text-base text-fuji flex items-center gap-1.5">
-            <span>🧥 8 日天氣預報與雪地穿搭總覽</span>
-          </h3>
-          <div id="daily-weather-overview-list" class="space-y-2.5">
-            <!-- JS 動態生成 -->
-          </div>
         </div>
       </section>
 
@@ -625,16 +383,270 @@
         </div>
       </section>
 
+      <!-- ========================================== -->
+      <!-- 分頁二：指南（旅遊導覽書的工具盒）           -->
+      <!-- ========================================== -->
+      <section id="tab-guide" class="hidden tab-animate space-y-3.5">
+        <!-- 子工具區膠囊切換 -->
+        <div class="grid grid-cols-4 gap-1.5 bg-white p-1.5 rounded-[22px] shadow-jp border border-warmgray-dark/50">
+          <button onclick="switchGuideSubTab('checklist')" id="guide-sub-btn-checklist" class="guide-sub-btn btn-press py-2 px-1 rounded-2xl text-xs font-maru font-bold flex flex-col items-center gap-0.5 bg-fuji text-white">
+            <span class="text-base">🧳</span>
+            <span>行李購物</span>
+          </button>
+          <button onclick="switchGuideSubTab('rules')" id="guide-sub-btn-rules" class="guide-sub-btn btn-press py-2 px-1 rounded-2xl text-xs font-maru font-bold flex flex-col items-center gap-0.5 text-warmgray-text hover:bg-warmgray">
+            <span class="text-base">📋</span>
+            <span>雪駕規範</span>
+          </button>
+          <button onclick="switchGuideSubTab('emergency')" id="guide-sub-btn-emergency" class="guide-sub-btn btn-press py-2 px-1 rounded-2xl text-xs font-maru font-bold flex flex-col items-center gap-0.5 text-warmgray-text hover:bg-warmgray">
+            <span class="text-base">🚨</span>
+            <span>緊急救援</span>
+          </button>
+          <button onclick="switchGuideSubTab('tickets')" id="guide-sub-btn-tickets" class="guide-sub-btn btn-press py-2 px-1 rounded-2xl text-xs font-maru font-bold flex flex-col items-center gap-0.5 text-warmgray-text hover:bg-warmgray">
+            <span class="text-base">🎫</span>
+            <span>票券夾</span>
+          </button>
+        </div>
+
+        <!-- 2-1. 行李＆購物清單 (方格筆記卡片) -->
+        <div id="guide-panel-checklist" class="space-y-3">
+          <div class="grid-paper-bg rounded-[24px] p-4 shadow-jp border border-fuji/20">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="font-maru font-black text-base text-fuji flex items-center gap-1.5">
+                  <span>🧳 行李＆日本購物清單</span>
+                </h2>
+                <p class="text-xs text-warmgray-text">支援數量調整與勾選，自動儲存並同步</p>
+              </div>
+              <span id="checklist-stat-badge" class="bg-matcha-pale text-matcha font-maru font-bold text-xs px-2.5 py-1 rounded-full">
+                已完成 0/0
+              </span>
+            </div>
+
+            <!-- 新增物品輸入列 -->
+            <form onsubmit="handleAddChecklistItem(event)" class="flex gap-1.5 mb-3">
+              <select id="new-item-category" class="bg-warmgray text-xs font-bold text-ink rounded-xl px-2 py-2.5 border border-warmgray-dark focus:outline-none">
+                <option value="checked">托運</option>
+                <option value="carryon">手提</option>
+                <option value="shopping">購物</option>
+              </select>
+              <input type="text" id="new-item-name" placeholder="新增物品名稱..." required class="flex-1 min-w-0 bg-warmgray/70 text-xs rounded-xl px-3 py-2.5 border border-warmgray-dark focus:outline-none focus:border-fuji" />
+              <button type="submit" class="btn-press bg-fuji text-white font-maru font-bold text-xs px-3.5 py-2.5 rounded-xl shrink-0">
+                ＋加入
+              </button>
+            </form>
+
+            <!-- 三大分類清單容器 -->
+            <div id="checklist-categories-container" class="space-y-4">
+              <!-- JS 動態生成 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-2. 旅遊規範提醒 (方格筆記卡片) -->
+        <div id="guide-panel-rules" class="hidden space-y-3">
+          <div class="grid-paper-bg rounded-[24px] p-4 shadow-jp border border-fuji/20 space-y-3.5">
+            <h2 class="font-maru font-black text-base text-fuji flex items-center gap-1.5">
+              <span>📋 雪季自駕與日本旅遊鐵則</span>
+            </h2>
+
+            <!-- 卡片 A: 雪地自駕鐵則 -->
+            <div class="bg-fuji-pale/75 rounded-2xl p-3.5 border border-fuji/20">
+              <h3 class="font-maru font-bold text-sm text-fuji-dark mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-car-burst text-fuji"></i>
+                <span>雪地自駕 5 大安全鐵則</span>
+              </h3>
+              <ul class="text-xs space-y-1.5 text-ink leading-relaxed">
+                <li class="flex items-start gap-2"><span class="text-fuji font-bold">1.</span><span><strong>取車必驗雪胎：</strong>12月東北必須確認配備無釘雪胎（スタッドレスタイヤ）及雪刷。</span></li>
+                <li class="flex items-start gap-2"><span class="text-fuji font-bold">2.</span><span><strong>切忌急踩煞車：</strong>雪地或黑冰（Black Ice）路面請提早收油門，用點煞或引擎煞車減速。</span></li>
+                <li class="flex items-start gap-2"><span class="text-fuji font-bold">3.</span><span><strong>停車立起雨刷：</strong>晚上停放室外（如山形酒店停車場）務必將雨刷豎起，防止結冰黏死。</span></li>
+                <li class="flex items-start gap-2"><span class="text-fuji font-bold">4.</span><span><strong>拉長 3 倍車距：</strong>山路（如藏王、山寺、出羽三山路段）能見度低時開啟霧燈，切勿超車。</span></li>
+                <li class="flex items-start gap-2"><span class="text-fuji font-bold">5.</span><span><strong>行人優先＆一時停止：</strong>見紅色倒三角「止まれ」標誌必須完全停定 3 秒再起步。</span></li>
+              </ul>
+            </div>
+
+            <!-- 卡片 B: 還車加油規定 -->
+            <div class="bg-coral-pale rounded-2xl p-3.5 border border-coral/25">
+              <h3 class="font-maru font-bold text-sm text-coral mb-1.5 flex items-center gap-1.5">
+                <i class="fa-solid fa-gas-pump"></i>
+                <span>12/17 20:30 還車加油規定（滿油還車）</span>
+              </h3>
+              <p class="text-xs text-ink leading-relaxed">
+                17/12/2026 <strong>20:30 前</strong>須返回 <strong>Nissan 仙台站東口店</strong>（宮城縣仙台市宮城野區榴岡2-5-10，電話 022-257-4123）還車。請於還車前 3 公里內加滿 <strong>Regular（レギュラー／紅色油槍）</strong>，並<strong>務必保留加油收據（レシート）</strong>交給店員核對。
+              </p>
+            </div>
+
+            <!-- 卡片 C: 行李與禮儀 -->
+            <div class="bg-amberjp-pale rounded-2xl p-3.5 border border-amberjp/30">
+              <h3 class="font-maru font-bold text-sm text-[#9A6B16] mb-1.5 flex items-center gap-1.5">
+                <i class="fa-solid fa-suitcase-rolling"></i>
+                <span>行李安檢與當地禮儀提醒</span>
+              </h3>
+              <ul class="text-xs space-y-1.5 text-ink leading-relaxed">
+                <li>• <strong>行動電源／鋰電池：</strong>嚴禁托運，必須隨身攜帶上機（GK28 / UO / GK27 嚴格檢查）。</li>
+                <li>• <strong>暖暖包規定：</strong>貼式與手握式暖暖包可托運亦可適量隨身，若過安檢時請主動配合檢查。</li>
+                <li>• <strong>電車＆夜行巴士禮儀：</strong>車廂內手機轉靜音、勿講電話；夜行巴士熄燈後請勿使用發光螢幕或發出聲響。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-3. 緊急資訊 (方格筆記卡片 + 一鍵撥號) -->
+        <div id="guide-panel-emergency" class="hidden space-y-3">
+          <div class="grid-paper-bg rounded-[24px] p-4 shadow-jp border border-coral/25 space-y-3">
+            <h2 class="font-maru font-black text-base text-coral flex items-center gap-1.5">
+              <span>🚨 日本緊急救援與聯絡專線</span>
+            </h2>
+            <p class="text-xs text-warmgray-text">點擊按鈕可直接透過手機撥出緊急電話</p>
+
+            <!-- 110 & 119 雙大按鈕 -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <a href="tel:110" class="btn-press bg-coral text-white rounded-2xl p-3.5 shadow-sm flex flex-col items-center justify-center text-center">
+                <span class="text-2xl mb-1">🚓</span>
+                <span class="font-maru font-black text-xl tracking-wider">110</span>
+                <span class="text-xs font-bold opacity-95">日本警察局 (報案/事故)</span>
+              </a>
+              <a href="tel:119" class="btn-press bg-[#D9534F] text-white rounded-2xl p-3.5 shadow-sm flex flex-col items-center justify-center text-center">
+                <span class="text-2xl mb-1">🚑</span>
+                <span class="font-maru font-black text-xl tracking-wider">119</span>
+                <span class="text-xs font-bold opacity-95">消防／救護車 (急病/受傷)</span>
+              </a>
+            </div>
+
+            <!-- 其他救援聯絡卡 -->
+            <div class="space-y-2 pt-1">
+              <div class="bg-warmgray/70 rounded-2xl p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-fuji">🚗 Nissan 仙台站東口店 (預約號 26112405420)</div>
+                  <div class="text-[11px] text-warmgray-text">門市直撥：022-257-4123（預約人：Wong ChorKiu）</div>
+                </div>
+                <a href="tel:022-257-4123" class="btn-press bg-fuji text-white text-xs font-maru font-bold px-3 py-2 rounded-xl shrink-0">
+                  <i class="fa-solid fa-phone mr-1"></i>撥打
+                </a>
+              </div>
+
+              <div class="bg-warmgray/70 rounded-2xl p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-ink">🗣️ 日本觀光局外國旅客熱線</div>
+                  <div class="text-[11px] text-warmgray-text">365天 24小時支援中文/粵語翻譯</div>
+                </div>
+                <a href="tel:050-3816-2787" class="btn-press bg-matcha text-white text-xs font-maru font-bold px-3 py-2 rounded-xl shrink-0">
+                  <i class="fa-solid fa-phone mr-1"></i>撥打
+                </a>
+              </div>
+
+              <div class="bg-warmgray/70 rounded-2xl p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-ink">🇭🇰 香港入境處 1868 求助熱線</div>
+                  <div class="text-[11px] text-warmgray-text">境外香港居民24小時緊急求助</div>
+                </div>
+                <a href="tel:+8521868" class="btn-press bg-ink text-white text-xs font-maru font-bold px-3 py-2 rounded-xl shrink-0">
+                  <i class="fa-solid fa-phone mr-1"></i>+852 1868
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-4. 資料總匯票券夾 -->
+        <div id="guide-panel-tickets" class="hidden space-y-3">
+          <div class="grid-paper-bg rounded-[24px] p-4 shadow-jp border border-fuji/20 space-y-2.5">
+            <h2 class="font-maru font-black text-base text-fuji flex items-center gap-1.5">
+              <span>🎫 旅程電子票券與憑證夾</span>
+            </h2>
+            <p class="text-xs text-warmgray-text mb-2">點擊任一卡片檢視完整預約編號與電子憑證</p>
+
+            <div id="tickets-list-container" class="space-y-2.5">
+              <!-- JS 動態生成 4 大類憑證卡片 -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 分頁三：天氣總覽 ＋ 互動路線地圖             -->
+      <!-- ========================================== -->
+      <section id="tab-weather" class="hidden tab-animate space-y-3.5">
+        <!-- 互動式 SVG 東北關東行程路線地圖 -->
+        <div class="bg-white rounded-[24px] p-4 shadow-jp border border-warmgray-dark/60">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h2 class="font-maru font-black text-base text-fuji">🗺️ 雪季行程互動路線圖</h2>
+              <p class="text-[11px] text-warmgray-text">點擊地圖圓點或城市膠囊查看雪況、日出日落與穿搭</p>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-bold">
+              <span class="flex items-center gap-1 text-fuji"><span class="w-4 h-0.5 bg-fuji inline-block"></span>去程</span>
+              <span class="flex items-center gap-1 text-coral"><span class="w-4 h-0.5 border-t-2 border-dashed border-coral inline-block"></span>返程</span>
+            </div>
+          </div>
+
+          <!-- 城市快速膠囊列 -->
+          <div id="map-city-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2">
+            <!-- JS 動態生成 -->
+          </div>
+
+          <!-- 互動 SVG 地圖畫布 -->
+          <div class="relative bg-gradient-to-b from-[#E8F1F8] to-[#F7FAFC] rounded-2xl border border-fuji/15 overflow-hidden p-2">
+            <svg id="japan-route-svg" viewBox="0 0 360 270" class="w-full h-auto select-none">
+              <!-- 背景裝飾海浪與雪山輪廓 -->
+              <defs>
+                <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#F2EFE9" />
+                </linearGradient>
+              </defs>
+
+              <!-- 簡約日本本州東北-關東陸地輪廓 -->
+              <path d="M 195 15 L 250 22 L 262 75 L 255 128 L 242 165 L 235 205 L 255 215 L 248 242 L 200 245 L 160 255 L 125 235 L 138 195 L 155 150 L 162 95 L 175 45 Z"
+                    fill="url(#landGrad)" stroke="#CBD8E4" stroke-width="2" stroke-linejoin="round" />
+
+              <!-- 太平洋標籤 -->
+              <text x="282" y="145" fill="#8AA7C0" font-size="10" font-family="Zen Maru Gothic" font-weight="700" opacity="0.75">太平洋</text>
+              <text x="85" y="110" fill="#8AA7C0" font-size="10" font-family="Zen Maru Gothic" font-weight="700" opacity="0.75">日本海</text>
+
+              <!-- 去程路線 (實線): 成田 -> 仙台 -> 山形 -> 山寺 -> 出羽三山 -> 藏王 -> 石卷/田代島 -->
+              <path d="M 236 224 L 222 108 L 182 114 L 189 99 L 166 84 L 186 130 L 245 92"
+                    fill="none" stroke="#3B668C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- 返程路線 (虛線): 田代島 -> 仙台還車 -> 東京池袋 -> 成田 -->
+              <path d="M 245 92 L 222 108 L 205 220 L 236 224"
+                    fill="none" stroke="#E86F5C" stroke-width="2.6" stroke-dasharray="5,5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- 動態地圖節點群組由 JS 渲染以支援點擊高亮 -->
+              <g id="svg-city-nodes"></g>
+            </svg>
+          </div>
+
+          <!-- 選中城市即時氣象詳細面板 -->
+          <div id="selected-city-weather-detail" class="mt-3 bg-fuji-pale/70 rounded-2xl p-3.5 border border-fuji/20">
+            <!-- JS 動態渲染 -->
+          </div>
+        </div>
+
+        <!-- 8 天每日天氣與洋蔥穿搭總覽 -->
+        <div class="bg-white rounded-[24px] p-4 shadow-jp border border-warmgray-dark/60 space-y-2.5">
+          <h3 class="font-maru font-black text-base text-fuji flex items-center gap-1.5">
+            <span>🧥 8 日天氣預報、日出日落與雪地穿搭</span>
+          </h3>
+          <div id="daily-weather-overview-list" class="space-y-2.5">
+            <!-- JS 動態生成 -->
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <!-- ========================================== -->
-    <!-- 底部浮動導覽列 (Floating Capsule Nav)       -->
+    <!-- 底部浮動導覽列 (行程 ➔ 記帳 ➔ 指南 ➔ 天氣) -->
     <!-- ========================================== -->
     <nav class="absolute bottom-4 left-4 right-4 z-30">
       <div class="bg-white/95 backdrop-blur-md rounded-full p-1.5 shadow-jp-float border border-warmgray-dark/70 grid grid-cols-4 gap-1">
         <button onclick="switchMainTab('itinerary')" id="nav-btn-itinerary" class="nav-tab-btn btn-press py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 bg-fuji text-white">
           <i class="fa-solid fa-map-location-dot text-sm"></i>
           <span class="font-maru font-bold text-[11px]">行程</span>
+        </button>
+        <button onclick="switchMainTab('expense')" id="nav-btn-expense" class="nav-tab-btn btn-press py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-warmgray-text hover:bg-warmgray">
+          <i class="fa-solid fa-yen-sign text-sm"></i>
+          <span class="font-maru font-bold text-[11px]">記帳</span>
         </button>
         <button onclick="switchMainTab('guide')" id="nav-btn-guide" class="nav-tab-btn btn-press py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-warmgray-text hover:bg-warmgray">
           <i class="fa-solid fa-book-open text-sm"></i>
@@ -643,10 +655,6 @@
         <button onclick="switchMainTab('weather')" id="nav-btn-weather" class="nav-tab-btn btn-press py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-warmgray-text hover:bg-warmgray">
           <i class="fa-solid fa-snowflake text-sm"></i>
           <span class="font-maru font-bold text-[11px]">天氣</span>
-        </button>
-        <button onclick="switchMainTab('expense')" id="nav-btn-expense" class="nav-tab-btn btn-press py-2 px-1 rounded-full flex flex-col items-center justify-center gap-0.5 text-warmgray-text hover:bg-warmgray">
-          <i class="fa-solid fa-yen-sign text-sm"></i>
-          <span class="font-maru font-bold text-[11px]">記帳</span>
         </button>
       </div>
     </nav>
@@ -795,6 +803,103 @@
     </div>
 
     <!-- ========================================== -->
+    <!-- 彈窗 5：📊 Google Sheet 雙人同步設定 Modal   -->
+    <!-- ========================================== -->
+    <div id="modal-cloud-sync" class="hidden absolute inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white w-full rounded-[26px] p-5 shadow-2xl tab-animate max-h-[88%] overflow-y-auto space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📊</span>
+            <div>
+              <h3 class="font-maru font-black text-base text-fuji">Google Sheet 雙人同步</h3>
+              <p class="text-[11px] text-warmgray-text">免 Firebase • 用試算表讓兩人即時同步編輯</p>
+            </div>
+          </div>
+          <button onclick="closeModal('modal-cloud-sync')" class="w-8 h-8 rounded-full bg-warmgray text-warmgray-text flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div id="cloud-sync-status-card" class="bg-fuji-pale/70 rounded-2xl p-3 border border-fuji/20 text-xs space-y-1">
+          <div class="font-maru font-bold text-fuji-dark flex items-center justify-between">
+            <span>目前連線狀態</span>
+            <span id="modal-sync-badge" class="bg-amberjp text-ink px-2 py-0.5 rounded-full text-[10px]">本機離線模式</span>
+          </div>
+          <p id="modal-sync-desc" class="text-[11px] text-warmgray-text leading-relaxed">
+            貼上 Google Apps Script 網址並設定相同的「旅程房間代碼」，即可與表哥透過同一張 Google Sheet 雙向同步！
+          </p>
+        </div>
+
+        <form onsubmit="handleSaveCloudConfig(event)" class="space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-fuji mb-1">1. Google Apps Script Web App 網址 (URL)</label>
+            <input type="url" id="sync-sheet-url" placeholder="https://script.google.com/macros/s/xxxxx/exec" required class="w-full bg-warmgray text-xs rounded-xl px-3 py-2.5 border border-warmgray-dark focus:outline-none focus:border-fuji" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-fuji mb-1">2. 雙人共同旅程代碼 (Room ID)</label>
+            <input type="text" id="sync-room-id" placeholder="例如：choco-cousin-snow-2026" required class="w-full bg-warmgray text-xs font-bold rounded-xl px-3 py-2.5 border border-warmgray-dark focus:outline-none focus:border-fuji" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 pt-1">
+            <button type="button" onclick="disconnectCloudSync()" class="btn-press py-2.5 rounded-2xl bg-warmgray text-warmgray-text font-maru font-bold text-xs">
+              切回本機
+            </button>
+            <button type="button" onclick="manualPullFromSheet()" class="btn-press py-2.5 rounded-2xl bg-matcha-pale text-matcha font-maru font-bold text-xs border border-matcha/30">
+              立即拉取
+            </button>
+            <button type="submit" class="btn-press py-2.5 rounded-2xl bg-fuji text-white font-maru font-bold text-xs shadow-sm">
+              儲存並同步
+            </button>
+          </div>
+        </form>
+
+        <!-- 一鍵複製 Google Apps Script 程式碼教學區 -->
+        <div class="bg-warmgray/55 rounded-2xl p-3 text-[11px] text-warmgray-text space-y-2 leading-relaxed border border-warmgray-dark/60">
+          <div class="flex items-center justify-between">
+            <span class="font-maru font-bold text-ink">📋 3 分鐘設定 Google Sheet 步驟：</span>
+            <button type="button" onclick="copyAppsScriptCode()" class="btn-press bg-fuji text-white font-maru font-bold text-[10px] px-2.5 py-1 rounded-lg">
+              一鍵複製 Script
+            </button>
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-[11px]">
+            <li>在 Google Drive 新增一張空白 <strong>Google 試算表</strong>。</li>
+            <li>上方選單點 <strong>擴充功能 ➔ Apps Script</strong>，清空原本內容並貼上複製的程式碼。</li>
+            <li>點右上角 <strong>部署 ➔ 新增部署作業</strong>，類型選「網頁應用程式 (Web App)」，執行身分選「我」，誰可以存取選「<strong>所有人 (Anyone)</strong>」。</li>
+            <li>複製產生的 <code class="bg-white px-1 rounded">/exec</code> 網址貼入上方欄位，並將網址分享給表哥即可！</li>
+          </ol>
+          <textarea id="apps-script-template" readonly rows="4" class="w-full bg-white/90 text-[10px] font-mono text-ink p-2 rounded-xl border border-warmgray-dark focus:outline-none">function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var room = e.parameter.room || 'default';
+  var rows = sheet.getDataRange().getValues();
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i][0] === room) {
+      return ContentService.createTextOutput(JSON.stringify({ status: 'ok', payload: rows[i][1], updatedAt: rows[i][2] })).setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: 'empty' })).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var data = JSON.parse(e.postData.contents);
+  var room = data.room || 'default';
+  var payload = data.payload;
+  var now = Date.now();
+  var rows = sheet.getDataRange().getValues();
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i][0] === room) {
+      sheet.getRange(i + 1, 2, 1, 2).setValues([[payload, now]]);
+      return ContentService.createTextOutput(JSON.stringify({ status: 'updated', updatedAt: now })).setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+  sheet.appendRow([room, payload, now]);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'created', updatedAt: now })).setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
     <!-- 輕量提示 Toast 訊息框 (取代 alert)            -->
     <!-- ========================================== -->
     <div id="toast-box" class="hidden fixed top-6 left-1/2 -translate-x-1/2 z-[60] bg-ink/90 text-white font-maru font-bold text-xs px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 backdrop-blur-sm">
@@ -808,7 +913,14 @@
     // =========================================================================
     // 1. 完整 8 天專屬行程預設資料 (2026/12/14 - 2026/12/21)
     // =========================================================================
-    const STORAGE_KEY = 'jp_snow_roadtrip_2026_v1';
+    const STORAGE_KEY = 'jp_snow_roadtrip_2026_v2';
+    const SHEET_CFG_KEY = 'jp_snow_sheet_cfg_v1';
+
+    let sheetApiUrl = '';
+    let currentRoomId = 'choco-cousin-snow-2026';
+    let lastKnownRemoteTs = 0;
+    let sheetPollTimer = null;
+    let isSyncingNow = false;
 
     const DEFAULT_ITINERARY = [
       {
@@ -817,6 +929,7 @@
         title: '香港出發 ➔ 仙台取車 ➔ 山形',
         location: '東京成田 ➔ 仙台 ➔ 山形市',
         weatherSummary: '❄️ 晴時多雲轉小雪 • -1°C ~ 4°C',
+        sunTimes: '🌅 日出 06:44 ｜ 🌇 日落 16:15',
         isSelfDrive: true,
         hotel: {
           name: 'Richmond Hotel Yamagata-ekimae',
@@ -846,14 +959,14 @@
           {
             id: 'd1-s2',
             category: '交通',
-            time: '11:30 (約45分鐘)',
-            name: 'Nissan Rent-A-Car 仙台站東口店取車',
-            desc: '前往「宮城縣仙台市宮城野區榴岡2-5-10 松榮東口第三大廈1樓」辦理取車手續。現場仔細核對無釘雪胎（Studless）、車身刮痕、雪刷、4WD切換功能與 ETC 卡。',
+            time: '13:00 準時取車',
+            name: 'Nissan Rent-A-Car 仙台站東口店取車 (預約號: 26112405420)',
+            desc: '預約姓名：Wong ChorKiu｜預約號碼：26112405420。前往「宮城縣仙台市宮城野區榴岡2-5-10 松榮東口第三大廈1樓」（電話：022-257-4123）辦理取車。現場仔細核對無釘雪胎（Studless）、車身刮痕、雪刷與 4WD 功能。',
             mustEat: '',
             mustBuy: 'CEP 東北高速PASS(選購)',
             mustPhoto: '雪季戰車出發前360度紀錄',
             photoTip: '取車時用手機環繞拍一圈車身外觀與輪胎胎紋，既能留念又能作為保險保障紀錄。',
-            transport: 'JR 仙台站東口步行約 4 分鐘即達門市',
+            transport: 'JR 仙台站東口步行約 4 分鐘即達門市 (電話: 022-257-4123)',
             mapQuery: '宮城県仙台市宮城野区榴岡2-5-10',
             checked: false,
             photos: []
@@ -861,7 +974,7 @@
           {
             id: 'd1-s3',
             category: '購物',
-            time: '12:30 (約1.5小時)',
+            time: '13:45 (約1.5小時)',
             name: 'mont-bell 仙台店 採購雪季神裝',
             desc: '自駕第一站先補齊日本國民戶外品牌 mont-bell！重點入手防滑冰爪（Chain Spikes）、防水Gore-Tex手套、保暖毛帽與美麗諾羊毛襪，價格比香港便宜約 3 成且可免稅。',
             mustEat: '',
@@ -876,7 +989,7 @@
           {
             id: 'd1-s4',
             category: '酒店',
-            time: '16:30 入住',
+            time: '17:00 入住',
             name: '驅車前往山形 ➔ Richmond Hotel Yamagata-ekimae',
             desc: '沿東北自動車道接山形自動車道前往山形市（約 1 小時車程），辦理入住後可於山形站周邊品嚐道地山形牛燒肉或米澤牛拉麵，早點休息養精蓄銳。',
             mustEat: '山形牛燒肉 / 芋煮鍋',
@@ -893,22 +1006,88 @@
       {
         day: 2,
         date: '12/15 (二)',
-        title: '藏王雪山散策 ＆ 樹冰纜車奇景',
-        location: '山形市 ➔ 藏王溫泉區',
-        weatherSummary: '🌨️ 大雪紛飛 • -8°C ~ -3°C',
+        title: '立石寺（山寺）➔ 出羽三山（羽黑山五重塔）➔ 山形',
+        location: '山形山寺 ➔ 鶴岡・出羽三山 ➔ 山形市',
+        weatherSummary: '🌨️ 多雲轉雪 • -5°C ~ 1°C',
+        sunTimes: '🌅 日出 06:48 ｜ 🌇 日落 16:17',
         isSelfDrive: true,
         hotel: {
           name: 'Richmond Hotel Yamagata-ekimae',
           jpName: 'リッチモンドホテル山形駅前',
           address: '山形縣山形市雙葉町1-3-11',
           status: 'Day 2 續住 (第 2 晚)',
-          note: '今晚無需搬行李，輕鬆回山形市區吃美食'
+          note: '今晚返回山形酒店休息，無需搬行李'
+        },
+        outfit: '爬山寺 1,015 級石階與羽黑山雪道會發熱，建議採用「拉鍊式洋蔥穿法」方便隨時穿脫散熱；防滑冰爪（Chain Spikes）為今日全天必備神器！',
+        snowTip: '今日車程較長（山寺前往出羽三山羽黑山約 1 小時 45 分鐘），出羽三山冬季積雪極深且日落早（16:17），建議最遲 15:30 前結束山區行程駕車返回山形市區。',
+        spots: [
+          {
+            id: 'd2-s1',
+            category: '景點',
+            time: '08:30 (約2.5小時)',
+            name: '寶珠山 立石寺（山寺 Yamadera）',
+            desc: '松尾芭蕉曾在此吟詠名句的千年古剎！挑戰攀登 1,015 級雪白石階，登上懸崖邊的「五大堂」，俯瞰宛如水墨畫般的銀白山谷與穿梭其中的仙山線火車。',
+            mustEat: '山寺力蒟蒻 (登山補充體力)',
+            mustBuy: '山寺限定御守 / 結緣繪馬',
+            mustPhoto: '五大堂懸崖俯瞰水墨雪谷',
+            photoTip: '在五大堂木造欄杆前側身回眸，讓身後的紅褐色「納經堂」與雪白山谷同時入鏡！',
+            transport: '山形酒店自駕約 25 分鐘｜山寺站周邊有民間停車場 (約 ¥300-500/次)',
+            mapQuery: 'Risshakuji Temple Yamadera',
+            checked: false,
+            photos: []
+          },
+          {
+            id: 'd2-s2',
+            category: '景點',
+            time: '13:00 (約2.5小時)',
+            name: '出羽三山・羽黑山 國寶五重塔 ＆ 雪中杉並木',
+            desc: '驅車前往東北靈場「出羽三山」！漫步在樹齡超過350年的巨杉並木參道，造訪隱身於靜謐雪林中的東北最古木造「國寶羽黑山五重塔」，感受極致空靈的雪國神聖氛圍（若積雪過深可視路況驅車經羽黑山收費道路直達山頂三神合祭殿）。',
+            mustEat: '羽黑山精進料理 / 庄內麥切烏龍麵',
+            mustBuy: '出羽三山黑白御守 / 庄內米菓',
+            mustPhoto: '白雪覆蓋的千年木造五重塔',
+            photoTip: '站在五重塔前的小橋上仰角構圖，讓高聳的千年杉木與雪頂五重塔形成強烈比例對比！',
+            transport: '山寺自駕經山形自動車道約 1 小時 45 分｜羽黑山隨神門前設有免費停車場',
+            mapQuery: 'Hagurosan Five-story Pagoda',
+            checked: false,
+            photos: []
+          },
+          {
+            id: 'd2-s3',
+            category: '食物',
+            time: '17:30 返回山形市區',
+            name: '返回 Richmond Hotel Yamagata-ekimae ＆ 山形牛晚餐',
+            desc: '結束神聖的出羽三山之旅後駕車返回山形市區，晚上於山形站前品嚐頂級油花的「山形牛壽喜燒」或「米澤牛燒肉」，犒賞今日健行雙腿。',
+            mustEat: '山形牛壽喜燒 / 山形芋煮鍋',
+            mustBuy: '山形限定日本酒「十四代/出羽櫻」',
+            mustPhoto: '山形站前雪夜街景',
+            photoTip: '回酒店後記得把雪靴鞋墊取出風乾，並將外衣掛起除濕，明早登藏王雪山更乾爽舒適！',
+            transport: '羽黑山自駕返回山形酒店約 1 小時 40 分｜停放酒店合作停車場',
+            mapQuery: 'Richmond Hotel Yamagata-ekimae',
+            checked: false,
+            photos: []
+          }
+        ]
+      },
+      {
+        day: 3,
+        date: '12/16 (三)',
+        title: '藏王雪山散策 ＆ 樹冰纜車 ➔ 仙台聖誕燈海',
+        location: '藏王溫泉區 ➔ 仙台定禪寺通 ➔ 山形',
+        weatherSummary: '🌨️ 大雪紛飛 • -8°C ~ -3°C',
+        sunTimes: '🌅 日出 06:46 ｜ 🌇 日落 16:17',
+        isSelfDrive: true,
+        hotel: {
+          name: 'Richmond Hotel Yamagata-ekimae',
+          jpName: 'リッチモンドホテル山形駅前',
+          address: '山形縣山形市雙葉町1-3-11',
+          status: 'Day 3 續住 (第 3 晚，明早退房)',
+          note: '今晚回飯店後可先整理大件行李，準備明日退房'
         },
         outfit: '極寒雪山裝備：厚發熱衣 ＋ 抓絨衣 ＋ 防風防水羽絨服、防水雪褲、毛帽（遮耳）、圍脖、防水手套、墨鏡/雪鏡（防雪盲）、鞋底務必套上冰爪！',
         snowTip: '藏王山頂氣溫常低至 -10°C 以下且風勢強勁，手機電池在低溫下掉電極快，建議將暖暖包貼在手機背面或放進內袋保暖。',
         spots: [
           {
-            id: 'd2-s1',
+            id: 'd3-s1',
             category: '活動',
             time: '09:30 (約3.5小時)',
             name: '藏王纜車（山麓線 ➔ 山頂線）＆ 樹冰原散策',
@@ -923,7 +1102,7 @@
             photos: []
           },
           {
-            id: 'd2-s2',
+            id: 'd3-s2',
             category: '食物',
             time: '13:30 (約1.5小時)',
             name: '藏王溫泉街散策 ＆ 秘傳成吉思汗烤羊肉',
@@ -938,80 +1117,16 @@
             photos: []
           },
           {
-            id: 'd2-s3',
-            category: '景點',
-            time: '16:30 返回市區',
-            name: '返回 Richmond Hotel Yamagata-ekimae ＆ 山形站前晚餐',
-            desc: '趁天黑前安全駕車下山返回山形市區，晚上可在霞城 Centric 展望台免費欣賞山形市夜景，並於站前居酒屋享受暖呼呼的山形鄉土料理。',
-            mustEat: '米澤牛壽喜燒 / 山形冷肉蕎麥麵',
-            mustBuy: '山形限定日本酒「十四代/出羽櫻」',
-            mustPhoto: '霞城Centric 24樓免費雪夜全景',
-            photoTip: '將手機鏡頭緊貼玻璃窗並用手遮擋室內反光，即可拍出清晰的城市雪景。',
-            transport: '自駕下山約 40 分鐘｜返回酒店合作停車場',
-            mapQuery: 'Kajo Central Yamagata',
-            checked: false,
-            photos: []
-          }
-        ]
-      },
-      {
-        day: 3,
-        date: '12/16 (三)',
-        title: '雪中登立石寺（山寺）➔ 仙台光之樂章聖誕燈海',
-        location: '山形山寺 ➔ 仙台定禪寺通',
-        weatherSummary: '⛅ 多雲偶飄雪 • -3°C ~ 3°C',
-        isSelfDrive: true,
-        hotel: {
-          name: 'Richmond Hotel Yamagata-ekimae',
-          jpName: 'リッチモンドホテル山形駅前',
-          address: '山形縣山形市雙葉町1-3-11',
-          status: 'Day 3 續住 (第 3 晚，明早退房)',
-          note: '今晚回飯店後可先整理大件行李，準備明日退房'
-        },
-        outfit: '爬山寺 1,015 級石階會發熱流汗，建議採用「拉鍊式洋蔥穿法」方便隨時穿脫散熱；防滑冰爪為今日必備神器！',
-        snowTip: '山寺石階積雪結冰後非常滑，上山與下山務必套上冰爪並緊握扶手。晚上仙台定禪寺通燈飾開燈時間約 17:30，傍晚氣溫轉冷注意保暖。',
-        spots: [
-          {
-            id: 'd3-s1',
-            category: '景點',
-            time: '09:30 (約2.5小時)',
-            name: '寶珠山 立石寺（山寺 Yamadera）',
-            desc: '松尾芭蕉曾在此吟詠名句的千年古剎！挑戰攀登 1,015 級雪白石階，登上懸崖邊的「五大堂」，俯瞰宛如水墨畫般的銀白山谷與穿梭其中的仙山線火車。',
-            mustEat: '山寺力蒟蒻 (登山補充體力)',
-            mustBuy: '山寺限定御守 / 結緣繪馬',
-            mustPhoto: '五大堂懸崖俯瞰水墨雪谷',
-            photoTip: '在五大堂木造欄杆前側身回眸，讓身後的紅褐色「納經堂」與雪白山谷同時入鏡！',
-            transport: '山形酒店自駕約 25 分鐘｜山寺站周邊有民間停車場 (約 ¥300-500/次)',
-            mapQuery: 'Risshakuji Temple Yamadera',
-            checked: false,
-            photos: []
-          },
-          {
-            id: 'd3-s2',
-            category: '食物',
-            time: '13:00 (約1.5小時)',
-            name: '驅車前往仙台 ➔ 仙台站「牛舌通」厚切炭烤牛舌',
-            desc: '經由國道48號前往仙台市區（約1小時），午餐直奔 JR 仙台站 3 樓「牛舌通（牛たん通り）」，品嚐善治郎、利久或伊達的炭烤厚切牛舌定食配麥飯與牛尾湯！',
-            mustEat: '極厚切炭烤牛舌 / 毛豆奶昔(ずんだシェイク)',
-            mustBuy: '萩之月 (萩の月) 奶油蛋糕',
-            mustPhoto: '炭烤厚切牛舌特寫',
-            photoTip: '點一杯仙台必喝的綠色「毛豆奶昔」，在牛舌招牌前打卡超道地！',
-            transport: '山寺自駕至仙台約 60 分鐘｜停放於仙台站周邊立體停車場',
-            mapQuery: 'Sendai Station Gyutan Dori',
-            checked: false,
-            photos: []
-          },
-          {
             id: 'd3-s3',
             category: '景點',
             time: '17:30 (約2小時)',
             name: '仙台光之樂章（SENDAI Pageant of Starlight）聖誕燈海',
-            desc: '日本東北冬季最浪漫盛事！定禪寺通沿途上百棵櫸樹掛滿數十萬顆香檳金色 LED 燈飾，整條林蔭大道化身為閃耀的金色星光隧道，聖誕氣氛拉滿。',
-            mustEat: '聖誕市集熱紅酒 / 仙台關東煮',
-            mustBuy: '光之樂章限定紀念杯',
+            desc: '傍晚經山形自動車道前往仙台市區（約 1 小時15分）！定禪寺通沿途上百棵櫸樹掛滿數十萬顆香檳金色 LED 燈飾，整條林蔭大道化身為閃耀的金色星光隧道，順道品嚐仙台牛舌與毛豆奶昔再返回山形酒店。',
+            mustEat: '仙台炭烤厚切牛舌 / 毛豆奶昔',
+            mustBuy: '萩之月奶油蛋糕',
             mustPhoto: '定禪寺通中央步道金色星光隧道',
             photoTip: '開啟手機人像模式（大光圈）站立於步道中央，可拍出夢幻的金色圓形散景光斑！',
-            transport: '自駕至定禪寺通約 10 分鐘｜周邊有勾當台公園地下停車場｜結束後駕車返回山形酒店 (約 60 分鐘)',
+            transport: '藏王自駕至仙台約 75 分鐘｜勾當台公園地下停車場｜結束後駕車返回山形酒店 (約 60 分鐘)',
             mapQuery: 'Jozenji-dori Avenue Sendai',
             checked: false,
             photos: []
@@ -1024,6 +1139,7 @@
         title: '田代島（貓島）探險 ➔ 仙台還車 ➔ 夜行巴士赴東京',
         location: '山形 ➔ 石卷/田代島 ➔ 仙台 ➔ 東京',
         weatherSummary: '☀️ 晴朗微風 • 1°C ~ 6°C',
+        sunTimes: '🌅 日出 06:45 ｜ 🌇 日落 16:15',
         isSelfDrive: true,
         hotel: {
           name: '夜行巴士車上過夜（仙台 ➔ 東京）',
@@ -1054,8 +1170,8 @@
             id: 'd4-s2',
             category: '交通',
             time: '20:00 (20:30 前完成)',
-            name: '加滿油 ➔ Nissan 仙台站東口店還車',
-            desc: '從石卷港驅車返回仙台市區（約 1 小時），於仙台站東口附近加油站加滿 Regular 汽油並索取收據，20:30 前準時回到原取車店舖（榴岡2-5-10）驗車歸還。',
+            name: '加滿油 ➔ Nissan 仙台站東口店還車 (預約號: 26112405420)',
+            desc: '從石卷港驅車返回仙台市區（約 1 小時），於仙台站東口附近加油站加滿 Regular 汽油並索取收據，20:30 前準時回到原取車店舖（宮城縣仙台市宮城野區榴岡2-5-10 松榮東口第三大廈1樓，電話 022-257-4123）驗車歸還。',
             mustEat: '仙台站內買消夜/飲料上巴士',
             mustBuy: '保留加油收據交給店員',
             mustPhoto: '自駕之旅圓滿里程數紀念照',
@@ -1088,6 +1204,7 @@
         title: '抵達東京 ➔ 池袋寄存行李 ➔ 自由探索日',
         location: '東京都豊島區・池袋',
         weatherSummary: '☀️ 晴朗乾燥 • 3°C ~ 11°C',
+        sunTimes: '🌅 日出 06:46 ｜ 🌇 日落 16:30',
         isSelfDrive: false,
         hotel: {
           name: 'House Ikebukuro (ハウス池袋)',
@@ -1137,6 +1254,7 @@
         title: '東京自由探索 ➔ 歡送表哥成田返港',
         location: '東京都內 ➔ 成田機場 (表哥回程)',
         weatherSummary: '☀️ 晴時多雲 • 4°C ~ 12°C',
+        sunTimes: '🌅 日出 06:47 ｜ 🌇 日落 16:31',
         isSelfDrive: false,
         hotel: {
           name: 'House Ikebukuro (ハウス池袋)',
@@ -1186,6 +1304,7 @@
         title: 'Choco 東京自由行日（購物＆美食巡禮）',
         location: '東京都內自由安排',
         weatherSummary: '☀️ 晴朗舒適 • 4°C ~ 11°C',
+        sunTimes: '🌅 日出 06:47 ｜ 🌇 日落 16:31',
         isSelfDrive: false,
         hotel: {
           name: 'House Ikebukuro (ハウス池袋)',
@@ -1220,6 +1339,7 @@
         title: 'House Ikebukuro 退房 ➔ 成田 T3 ➔ Choco 返港',
         location: '池袋 ➔ 成田機場 T3 ➔ 香港',
         weatherSummary: '⛅ 晴時多雲 • 5°C ~ 12°C',
+        sunTimes: '🌅 日出 06:48 ｜ 🌇 日落 16:32',
         isSelfDrive: false,
         hotel: {
           name: 'House Ikebukuro 退房 (圓滿賦歸)',
@@ -1268,7 +1388,7 @@
     // 預設行李與購物清單
     const DEFAULT_CHECKLIST = [
       { id: 'c1', category: 'checked', name: '防滑防水雪靴 (高筒保暖)', qty: 1, checked: true },
-      { id: 'c2', category: 'checked', name: '簡易防滑冰爪 (山寺/藏王必備)', qty: 1, checked: false },
+      { id: 'c2', category: 'checked', name: '簡易防滑冰爪 (山寺/出羽三山/藏王必備)', qty: 1, checked: false },
       { id: 'c3', category: 'checked', name: '發熱衣褲 ＆ 羊毛襪', qty: 4, checked: false },
       { id: 'c4', category: 'checked', name: '貼式 / 手握式暖暖包', qty: 15, checked: false },
       { id: 'c5', category: 'checked', name: '夜行巴士頸枕、耳塞、眼罩', qty: 1, checked: false },
@@ -1306,12 +1426,12 @@
         badge: '租車憑證',
         badgeColor: 'bg-coral text-white',
         title: 'Nissan Rent-A-Car 仙台站東口店',
-        subtitle: '12/14 取車 ➔ 12/17 20:30 前同店還車',
+        subtitle: '預約號 26112405420 • Wong ChorKiu',
         details: [
-          { label: '取還車店舖', value: '日產租車 仙台站東口店 (Sendai Station East Exit)' },
-          { label: '店舖地址', value: '宮城縣仙台市宮城野區榴岡2-5-10 松榮東口第三大廈1樓' },
-          { label: '用車期間', value: '2026/12/14 中午 ➔ 2026/12/17 20:30 前' },
-          { label: '冬季配備', value: '已預約無釘雪胎 (Studless Tire) ＆ 英文/中文導航' },
+          { label: '預約姓名 / 號碼', value: 'Wong ChorKiu ｜ 預約號碼：26112405420' },
+          { label: '出發日期和時間', value: '14/12/2026 13:00（仙台站東口店）' },
+          { label: '還車日期和時間', value: '17/12/2026 20:30（仙台站東口店，需滿油還車）' },
+          { label: '店舖地址與電話', value: '宮城縣仙台市宮城野區榴岡2-5-10 松榮東口第三大廈1樓 ｜ 電話：022-257-4123' },
           { label: '必備證件', value: '香港正式駕駛執照 ＋ 國際駕駛執照 (IDP) ＋ 護照 ＋ 駕駛人信用卡' }
         ]
       },
@@ -1357,6 +1477,8 @@
         feelsLike: '2°C',
         snowProb: '5%',
         snowDepth: '0 cm (無積雪)',
+        sunrise: '06:44',
+        sunset: '16:28',
         outfit: '輕羽絨或大衣即可，機場室內暖氣充足，建議內搭薄長袖方便穿脫。'
       },
       {
@@ -1369,6 +1491,8 @@
         feelsLike: '-4°C',
         snowProb: '30%',
         snowDepth: '0 - 3 cm',
+        sunrise: '06:45',
+        sunset: '16:15',
         outfit: '仙台較山形溫暖乾燥，但晚上看「光之樂章燈海」風較冷，建議圍巾＋毛帽＋防風羽絨。'
       },
       {
@@ -1381,31 +1505,51 @@
         feelsLike: '-7°C',
         snowProb: '75%',
         snowDepth: '15 - 30 cm',
+        sunrise: '06:46',
+        sunset: '16:17',
         outfit: '盆地地形早晚溫差大且路面易結冰，務必穿防水防滑雪靴與中長版羽絨外套。'
-      },
-      {
-        id: 'zao',
-        name: '藏王樹冰',
-        dayTag: 'D2 重點',
-        x: 186,
-        y: 130,
-        temp: '-11°C ~ -5°C',
-        feelsLike: '-16°C',
-        snowProb: '90%',
-        snowDepth: '120 - 180 cm',
-        outfit: '極寒雪山！厚發熱衣＋抓絨＋防水羽絨、雪褲、防水手套、毛帽遮耳、雪鏡與冰爪缺一不可。'
       },
       {
         id: 'yamadera',
         name: '立石寺(山寺)',
-        dayTag: 'D3 上午',
+        dayTag: 'D2 上午',
         x: 189,
         y: 99,
         temp: '-4°C ~ 1°C',
         feelsLike: '-8°C',
         snowProb: '65%',
         snowDepth: '20 - 40 cm',
+        sunrise: '06:46',
+        sunset: '16:17',
         outfit: '攀登千級雪階會發熱，建議穿透氣排汗發熱衣＋拉鍊式防風外套，鞋子必須套冰爪防滑。'
+      },
+      {
+        id: 'dewasanzan',
+        name: '出羽三山',
+        dayTag: 'D2 下午',
+        x: 166,
+        y: 84,
+        temp: '-6°C ~ -1°C',
+        feelsLike: '-11°C',
+        snowProb: '85%',
+        snowDepth: '60 - 110 cm',
+        sunrise: '06:49',
+        sunset: '16:17',
+        outfit: '日本海側降雪量豐沛！羽黑山杉並木雪徑深厚，務必穿高筒防水雪靴、冰爪與防風保暖羽絨。'
+      },
+      {
+        id: 'zao',
+        name: '藏王樹冰',
+        dayTag: 'D3 重點',
+        x: 186,
+        y: 130,
+        temp: '-11°C ~ -5°C',
+        feelsLike: '-16°C',
+        snowProb: '90%',
+        snowDepth: '120 - 180 cm',
+        sunrise: '06:46',
+        sunset: '16:17',
+        outfit: '極寒雪山！厚發熱衣＋抓絨＋防水羽絨、雪褲、防水手套、毛帽遮耳、雪鏡與冰爪缺一不可。'
       },
       {
         id: 'tashirojima',
@@ -1417,6 +1561,8 @@
         feelsLike: '-3°C',
         snowProb: '20%',
         snowDepth: '0 - 5 cm',
+        sunrise: '06:44',
+        sunset: '16:14',
         outfit: '海島海風吹拂體感較冷，防風外套＋毛帽必備，穿好走的防滑鞋在島上漫步尋貓。'
       },
       {
@@ -1429,6 +1575,8 @@
         feelsLike: '1°C',
         snowProb: '5%',
         snowDepth: '0 cm (晴朗乾燥)',
+        sunrise: '06:47',
+        sunset: '16:31',
         outfit: '典型東京冬日晴天，日夜溫差大，洋蔥式穿搭＋好走的運動鞋最適合逛街暴走。'
       }
     ];
@@ -1440,7 +1588,7 @@
         day: '12/14 (Day 1)',
         category: '交通/油費',
         payer: 'Choco',
-        title: 'Nissan 仙台站東口 4日雪胎租車費',
+        title: 'Nissan 仙台站東口 4日雪胎租車費 (預約號 26112405420)',
         currency: 'JPY',
         amount: 34800
       },
@@ -1455,7 +1603,7 @@
       },
       {
         id: 'exp-3',
-        day: '12/15 (Day 2)',
+        day: '12/16 (Day 3)',
         category: '門票/其他',
         payer: 'Choco',
         title: '藏王纜車往返票 (2人)',
@@ -1471,7 +1619,7 @@
       activeTab: 'itinerary',
       activeDay: 1,
       activeGuideSub: 'checklist',
-      selectedMapCityId: 'zao',
+      selectedMapCityId: 'yamadera',
       exchangeRate: 0.052, // 1 JPY = 0.052 HKD
       itinerary: [],
       checklist: [],
@@ -1479,6 +1627,223 @@
     };
 
     let currentPhotoSpotId = null;
+
+    function loadCloudConfig() {
+      try {
+        const raw = localStorage.getItem(SHEET_CFG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.sheetUrl) sheetApiUrl = parsed.sheetUrl;
+          if (parsed.roomId) currentRoomId = parsed.roomId;
+          if (parsed.lastTs) lastKnownRemoteTs = parsed.lastTs;
+        }
+      } catch (e) {
+        console.warn('讀取 Google Sheet 設定失敗', e);
+      }
+    }
+
+    function saveCloudConfig() {
+      localStorage.setItem(SHEET_CFG_KEY, JSON.stringify({
+        sheetUrl: sheetApiUrl,
+        roomId: currentRoomId,
+        lastTs: lastKnownRemoteTs
+      }));
+    }
+
+    function updateSyncIndicator(state, detailText) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      const badge = document.getElementById('modal-sync-badge');
+      const desc = document.getElementById('modal-sync-desc');
+      if (!dot || !label) return;
+
+      if (state === 'connected') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.textContent = 'Sheet同步中';
+        if (badge) {
+          badge.className = 'bg-matcha text-white px-2 py-0.5 rounded-full text-[10px]';
+          badge.textContent = '已連線 Google Sheet';
+        }
+        if (desc) {
+          desc.textContent = detailText || `已連線至房間「${currentRoomId}」，每 6 秒自動與 Google Sheet 雙向同步！`;
+        }
+      } else if (state === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-ping';
+        label.textContent = '同步中...';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-300';
+        label.textContent = 'Sheet同步';
+        if (badge) {
+          badge.className = 'bg-amberjp text-ink px-2 py-0.5 rounded-full text-[10px]';
+          badge.textContent = '本機離線模式';
+        }
+        if (desc) {
+          desc.textContent = detailText || '貼上 Google Apps Script 網址並設定相同的「旅程房間代碼」，即可與表哥透過同一張 Google Sheet 雙向同步！';
+        }
+      }
+    }
+
+    async function pullFromGoogleSheet(silent = true) {
+      if (!sheetApiUrl || isSyncingNow) return;
+      isSyncingNow = true;
+      if (!silent) updateSyncIndicator('syncing');
+
+      try {
+        const url = `${sheetApiUrl}?room=${encodeURIComponent(currentRoomId)}&_t=${Date.now()}`;
+        const res = await fetch(url, { method: 'GET' });
+        const json = await res.json();
+
+        if (json.status === 'ok' && json.payload) {
+          const remoteTs = Number(json.updatedAt) || 0;
+          if (remoteTs > lastKnownRemoteTs) {
+            const parsed = JSON.parse(json.payload);
+            if (parsed.exchangeRate) appState.exchangeRate = parsed.exchangeRate;
+            if (Array.isArray(parsed.itinerary)) appState.itinerary = parsed.itinerary;
+            if (Array.isArray(parsed.checklist)) appState.checklist = parsed.checklist;
+            if (Array.isArray(parsed.expenses)) appState.expenses = parsed.expenses;
+
+            lastKnownRemoteTs = remoteTs;
+            saveCloudConfig();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              exchangeRate: appState.exchangeRate,
+              itinerary: appState.itinerary,
+              checklist: appState.checklist,
+              expenses: appState.expenses
+            }));
+            renderAll();
+            if (!silent) showToast('已從 Google Sheet 同步最新行程！');
+          } else if (!silent) {
+            showToast('目前已是最新同步資料！');
+          }
+          updateSyncIndicator('connected');
+        } else if (json.status === 'empty') {
+          // 試算表尚無此房間資料，把目前本地資料推送上去建立
+          await pushStateToCloud(true);
+        }
+      } catch (e) {
+        console.error('從 Google Sheet 拉取失敗', e);
+        if (!silent) showToast('無法連線 Google Sheet，請確認網址與「所有人」權限');
+        updateSyncIndicator('local', '連線失敗，請確認 Apps Script 部署權限設為「所有人 (Anyone)」。');
+      } finally {
+        isSyncingNow = false;
+      }
+    }
+
+    async function pushStateToCloud(isInit = false) {
+      if (!sheetApiUrl) return;
+      updateSyncIndicator('syncing');
+      try {
+        // 註：相片若過多可能超過試算表單一儲存格 50,000 字元上限，自動裁剪過大 base64 確保穩定寫入
+        const safeItinerary = appState.itinerary.map(day => ({
+          ...day,
+          spots: day.spots.map(s => ({
+            ...s,
+            photos: (s.photos || []).slice(0, 2)
+          }))
+        }));
+
+        const payloadStr = JSON.stringify({
+          exchangeRate: appState.exchangeRate,
+          itinerary: safeItinerary,
+          checklist: appState.checklist,
+          expenses: appState.expenses
+        });
+
+        // 使用 text/plain 避免觸發 Google Apps Script CORS preflight 阻擋
+        const res = await fetch(sheetApiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            room: currentRoomId,
+            payload: payloadStr
+          })
+        });
+        const json = await res.json();
+        if (json.updatedAt) {
+          lastKnownRemoteTs = Number(json.updatedAt);
+          saveCloudConfig();
+        }
+        updateSyncIndicator('connected');
+        if (isInit) showToast('已建立 Google Sheet 雙人同步房間！');
+      } catch (e) {
+        console.error('寫入 Google Sheet 失敗', e);
+        updateSyncIndicator('local', '寫入 Google Sheet 失敗，資料已先安全儲存在本機。');
+      }
+    }
+
+    function startSheetAutoSync() {
+      if (sheetPollTimer) clearInterval(sheetPollTimer);
+      if (!sheetApiUrl) {
+        updateSyncIndicator('local');
+        return;
+      }
+      pullFromGoogleSheet(true);
+      sheetPollTimer = setInterval(() => {
+        if (!document.hidden) pullFromGoogleSheet(true);
+      }, 6000);
+    }
+
+    function openSyncModal() {
+      loadCloudConfig();
+      document.getElementById('sync-sheet-url').value = sheetApiUrl;
+      document.getElementById('sync-room-id').value = currentRoomId;
+      document.getElementById('modal-cloud-sync').classList.remove('hidden');
+    }
+
+    function handleSaveCloudConfig(e) {
+      e.preventDefault();
+      const urlVal = document.getElementById('sync-sheet-url').value.trim();
+      const roomVal = document.getElementById('sync-room-id').value.trim();
+      if (!urlVal || !roomVal) return;
+
+      sheetApiUrl = urlVal;
+      currentRoomId = roomVal;
+      lastKnownRemoteTs = 0; // 重設時間戳以立即拉取或比對雲端最新資料
+      saveCloudConfig();
+
+      closeModal('modal-cloud-sync');
+      startSheetAutoSync();
+      showToast('正在連線 Google Sheet 同步...');
+    }
+
+    function manualPullFromSheet() {
+      const urlVal = document.getElementById('sync-sheet-url').value.trim();
+      const roomVal = document.getElementById('sync-room-id').value.trim();
+      if (!urlVal) {
+        showToast('請先輸入 Apps Script 網址');
+        return;
+      }
+      sheetApiUrl = urlVal;
+      currentRoomId = roomVal || 'choco-cousin-snow-2026';
+      lastKnownRemoteTs = 0;
+      saveCloudConfig();
+      pullFromGoogleSheet(false);
+    }
+
+    function disconnectCloudSync() {
+      if (sheetPollTimer) {
+        clearInterval(sheetPollTimer);
+        sheetPollTimer = null;
+      }
+      sheetApiUrl = '';
+      lastKnownRemoteTs = 0;
+      localStorage.removeItem(SHEET_CFG_KEY);
+      updateSyncIndicator('local');
+      closeModal('modal-cloud-sync');
+      showToast('已切回本機儲存模式');
+    }
+
+    function copyAppsScriptCode() {
+      const textarea = document.getElementById('apps-script-template');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('已複製 Google Apps Script 程式碼！');
+      } catch (err) {
+        showToast('請手動全選上方程式碼複製');
+      }
+    }
 
     function loadState() {
       try {
@@ -1511,6 +1876,7 @@
           checklist: appState.checklist,
           expenses: appState.expenses
         }));
+        pushStateToCloud();
       } catch (e) {
         showToast('儲存空間已滿，建議刪除部分舊相片');
       }
@@ -1647,10 +2013,13 @@
               </span>
             </div>
             <h2 class="font-maru font-black text-[17px] text-ink leading-snug">${dayData.title}</h2>
-            <div class="text-xs text-warmgray-text mt-0.5 flex items-center gap-2">
+            <div class="text-xs text-warmgray-text mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
               <span>📍 ${dayData.location}</span>
               <span>•</span>
               <span>${dayData.weatherSummary}</span>
+            </div>
+            <div class="text-[11px] font-bold text-fuji mt-1">
+              ${dayData.sunTimes}
             </div>
           </div>
         </div>
@@ -2088,28 +2457,29 @@
 
       // 2. 渲染 SVG 互動圓點
       const nodesGroup = document.getElementById('svg-city-nodes');
-      nodesGroup.innerHTML = MAP_CITIES.map((city, idx) => {
+      nodesGroup.innerHTML = MAP_CITIES.map((city) => {
         const isSel = city.id === appState.selectedMapCityId;
         // 調整文字標籤偏移避免重疊
         let labelX = city.x + 10;
         let labelY = city.y + 4;
         if (city.id === 'yamagata') { labelX = city.x - 46; labelY = city.y + 4; }
         if (city.id === 'zao') { labelX = city.x - 54; labelY = city.y + 12; }
-        if (city.id === 'yamadera') { labelX = city.x - 52; labelY = city.y - 6; }
+        if (city.id === 'yamadera') { labelX = city.x - 66; labelY = city.y - 4; }
+        if (city.id === 'dewasanzan') { labelX = city.x - 52; labelY = city.y - 8; }
         if (city.id === 'ikebukuro') { labelX = city.x - 58; labelY = city.y + 4; }
 
         return `
           <g onclick="selectMapCity('${city.id}')" class="cursor-pointer">
             ${isSel ? `<circle cx="${city.x}" cy="${city.y}" r="13" fill="#E86F5C" opacity="0.28" />` : ''}
-            <circle cx="${city.x}" cy="${city.y}" r="${isSel ? 7.5 : 5.5}" fill="${isSel ? '#E86F5C' : '#3B668C'}" stroke="#FFFFFF" stroke-width="2" />
+            <circle cx="${city.x}" cy="${city.y}" r="${isSel ? 7 : 5}" fill="${isSel ? '#E86F5C' : '#3B668C'}" stroke="#FFFFFF" stroke-width="2" />
             <text x="${labelX}" y="${labelY}" font-size="10.5" font-family="Zen Maru Gothic" font-weight="900" fill="${isSel ? '#E86F5C' : '#284966'}">
-              ${idx + 1}.${city.name}
+              ${city.name}
             </text>
           </g>
         `;
       }).join('');
 
-      // 3. 選中城市即時氣象詳細面板
+      // 3. 選中城市即時氣象詳細面板（含日出日落時間）
       const selCity = MAP_CITIES.find(c => c.id === appState.selectedMapCityId) || MAP_CITIES[0];
       document.getElementById('selected-city-weather-detail').innerHTML = `
         <div class="flex items-center justify-between mb-2">
@@ -2133,18 +2503,33 @@
             <div class="font-maru font-bold text-xs text-matcha">${selCity.snowDepth}</div>
           </div>
         </div>
+        <div class="grid grid-cols-2 gap-2 text-center mb-2">
+          <div class="bg-amberjp-pale/80 border border-amberjp/30 rounded-xl py-1.5 px-2 flex items-center justify-center gap-1.5">
+            <span class="text-xs">🌅</span>
+            <span class="text-[10px] text-warmgray-text font-bold">日出</span>
+            <span class="font-maru font-black text-xs text-[#9A6B16]">${selCity.sunrise}</span>
+          </div>
+          <div class="bg-fuji-pale/90 border border-fuji/25 rounded-xl py-1.5 px-2 flex items-center justify-center gap-1.5">
+            <span class="text-xs">🌇</span>
+            <span class="text-[10px] text-warmgray-text font-bold">日落</span>
+            <span class="font-maru font-black text-xs text-fuji-dark">${selCity.sunset}</span>
+          </div>
+        </div>
         <div class="text-xs text-ink bg-white/80 rounded-xl p-2.5 leading-relaxed">
           <span class="font-bold text-fuji">🧥 當地穿搭建議：</span>${selCity.outfit}
         </div>
       `;
 
-      // 4. 下方 8 天每日天氣總覽
+      // 4. 下方 8 天每日天氣總覽（含日出日落時間）
       const overviewList = document.getElementById('daily-weather-overview-list');
       overviewList.innerHTML = appState.itinerary.map(d => `
         <div class="bg-warmgray/55 rounded-2xl p-3 border border-warmgray-dark/50">
           <div class="flex items-center justify-between mb-1">
             <span class="font-maru font-black text-xs text-fuji">DAY ${d.day} (${d.date}) • ${d.location}</span>
             <span class="text-[11px] font-bold text-ink">${d.weatherSummary}</span>
+          </div>
+          <div class="text-[11px] font-bold text-[#9A6B16] mb-1">
+            ${d.sunTimes}
           </div>
           <p class="text-[11px] text-warmgray-text leading-relaxed">${d.outfit}</p>
         </div>
@@ -2273,14 +2658,14 @@
         const oweJPY = Math.round(diff / rate).toLocaleString();
         settlementEl.innerHTML = `
           <span>💡 結算提示：<strong>表哥</strong> 應付給 <strong>Choco</strong></span>
-          <span class="bg-ink text-white px-2.5 py-1 rounded-xl">HK$ ${oweHKD} (¥${oweJPY})</span>
+          <span class="bg-ink text-white px-2.5 py-1 rounded-xl">HK$ ${oweHKD} (≈ ¥ ${oweJPY})</span>
         `;
       } else {
         const oweHKD = Math.abs(diff).toFixed(1);
         const oweJPY = Math.round(Math.abs(diff) / rate).toLocaleString();
         settlementEl.innerHTML = `
           <span>💡 結算提示：<strong>Choco</strong> 應付給 <strong>表哥</strong></span>
-          <span class="bg-ink text-white px-2.5 py-1 rounded-xl">HK$ ${oweHKD} (¥${oweJPY})</span>
+          <span class="bg-ink text-white px-2.5 py-1 rounded-xl">HK$ ${oweHKD} (≈ ¥ ${oweJPY})</span>
         `;
       }
 
@@ -2360,8 +2745,10 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      loadCloudConfig();
       loadState();
       renderAll();
+      startSheetAutoSync();
     });
   </script>
 </body>
